@@ -111,7 +111,7 @@ GitHub Copilot, GPT/Codex agents, Zed AI, Gemini CLI.
   **Org-home PR and release creation need the `acn-ericlaw` account** — the Enterprise Managed User
   account is refused for `createPullRequest` and lacks the `workflow` scope for releases (2026-09-10,
   2026-09-16/17): switch, create, switch back.
-  <!-- id: github-origin-mercury-go | created: 2026-09-10 | last_used: 2026-10-31 | uses: 22 | tier: active | supersedes: github-origin-git-ops | origin: 2026-09-10-152543 -->
+  <!-- id: github-origin-mercury-go | created: 2026-09-10 | last_used: 2026-12-01 | uses: 26 | tier: active | supersedes: github-origin-git-ops | origin: 2026-09-10-152543 -->
 - Git hook entrypoints dispatch ordered fragments (ADR-0007) — `.githooks/pre-commit` and
   `.githooks/post-commit` stay minimal and stable; executable `.githooks/<hook>.d/*` fragments run
   in C-locale filename order, all fragments run, and the first non-zero status is returned.
@@ -154,7 +154,7 @@ GitHub Copilot, GPT/Codex agents, Zed AI, Gemini CLI.
   `refresh-metadata`'s only input, so the fact would decay while live. This repo's 21 `thread-ot-…`
   files stay as they are. The `thread-` filename prefix itself is a parked backlog
   (`open-threads-filename-prefix`).
-  <!-- id: id-naming-no-kind-prefix | created: 2026-09-18 | last_used: 2026-10-04 | uses: 4 | tier: active | origin: 2026-09-18-215724 -->
+  <!-- id: id-naming-no-kind-prefix | created: 2026-09-18 | last_used: 2026-12-01 | uses: 5 | tier: active | origin: 2026-09-18-215724 -->
 - **The ADR ledger records decisions only; proposals live in an `RFC.md` register (ADR-0008)** (Eric, 2026-09-18,
   on the mercury-composable team's report; shipped v4.41.2). The protocol's old "propose a newer ADR …
   and wait for human approval" put non-decisions into the decision record — their ledger held five
@@ -210,7 +210,7 @@ GitHub Copilot, GPT/Codex agents, Zed AI, Gemini CLI.
   (ancestry — or tree equality with the squash commit where the repo squash-merges, as mercury-composable does).
   Used at every rollout since: v4.41.2, v4.42.0, v4.42.1. Source logs: 2026-09-18-230858 (incident + rule),
   2026-09-18-215724 (`--forge github`), 2026-10-04-164714 (squash cleanup).
-  <!-- id: family-upgrade-worktree-path | created: 2026-10-04 | last_used: 2026-10-05 | uses: 3 | tier: active | origin: 2026-10-04-165030 -->
+  <!-- id: family-upgrade-worktree-path | created: 2026-10-04 | last_used: 2026-11-24 | uses: 5 | tier: active | origin: 2026-10-04-165030 -->
 
 ## Open Threads
 

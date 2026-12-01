@@ -6,7 +6,7 @@
 **Date:** September 10, 2026
 **Status:** Part of the **Mercury family** — Accenture's advanced software foundations for
 human–AI collaboration — since **September 10, 2026**; see [The Mercury Family](mercury-family.md).
-Repository: <https://github.com/Accenture/mercury-go> · Copyright 2026 Accenture · Apache-2.0.
+Repository: <https://github.com/Accenture/mercury-go> · Copyright 2026 Accenture Technology · Apache-2.0.
 
 > *"Acceleration without direction is only faster drift."*
 
