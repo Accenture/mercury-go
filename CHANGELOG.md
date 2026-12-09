@@ -19,6 +19,80 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 > `accenture.github.io/mercury-go`). This is a status change, not a release: `VERSION` stays
 > **4.39.2**, there is no upgrade rung, and enabled repositories need no action.
 
+## Version 4.42.5, 12/9/2026
+
+> **Once its fact has faded, the ADR is the authoritative source — the ledger is scanned before an
+> architectural change (PATCH).** A contributor's report (issue #25, 2026-12-08, on v4.42.4): a settled
+> decision is rarely referenced again, so its Key Decision fades and the review archives it together with its
+> `(ADR-NNNN)` tag. From then on nothing an agent reads at session start points to the ledger, and it can
+> propose a change that conflicts with an accepted ADR without having read it. The reporter's project had five
+> settled facts archived in one review, four of them backed by ADRs.
+>
+> The tool's own text made the gap wider than reported. The tag was documented as a pointer for humans and not
+> a cue to open the ledger, so a live tag did not prompt the read either; the `DECAY.md` §10 write-time check
+> scanned live facts only; and supersession was keyed on a tagged fact that no longer existed. The
+> maintainer's ruling set the frame: a fact realized by an ADR can fade, and the ADR becomes the authoritative
+> source — that is the purpose of an ADR. So the fade stays, and the rule that must outlive the fact moves into
+> the one tool-owned file in every session's read path (RFC-0007 option a → ADR-0010).
+
+### Changed
+
+- **Protocol text** (both copies, *Work from intent*): if the ledger exists, scan it before proposing an
+  architectural change (the Design altitude) — a new or changed Key Decision or Architectural Invariant, the
+  design of a feature that may change the architecture, or anything else that would warrant an ADR. Routine
+  work such as a bug fix is not a trigger. Read headings and status first, then the entries in the area, and
+  the register's open proposals. A Key Decision that an ADR formalizes fades and is archived like any other
+  fact, keeping its `(ADR-NNNN)` number in the archive; the accepted ADR is then the authoritative source. A
+  change that conflicts with an accepted ADR proposes a superseding one. `(ADR-NNNN)` tags are said to sit on
+  continuity *facts*, not invariants alone → Semantic steps row (re-copy a still-stock target protocol;
+  arbitrate a customized one per `ENABLE.md` §5i).
+- **`archive-fact` (both runtimes) — a fact that an ADR formalizes keeps its number.** The helper reads the
+  `formalizes: <id>` links in `docs/arch-decisions/ADR.md`. When an id being archived is named by one, its
+  `INDEX.md` line always carries `(ADR-NNNN)`, added when the derived line or the `--note` lacks it, and the
+  output ends with an `ADR handover` list. The derived line is the first 90 characters of the fact, so a tag
+  on a title's second line never reached it. No ledger, no change in behavior. Three mirrored tests in each
+  runtime.
+- **`DECAY.md` §10:** the write-time contradiction check also scans the ledger's accepted entries in the area;
+  a conflict with an accepted ADR, its fact live or archived, proposes a superseding ADR. **§12:** a fact that
+  an ADR formalizes is not exempt from decay, and the scan is triggered by an architectural proposal, never by
+  session start.
+- **`REVIEW.md` step 4:** a fact that an ADR formalizes archives like any other, with no pointer line left in
+  `continuity.md`, and its `INDEX.md` line must carry the number (by hand, write it). **Step 10** and the
+  summary format gain an `ADR handover` line naming each such fact and its ADR.
+- **`.agent/schema.md`** and the ledger skeleton `templates/docs/arch-decisions/ADR.md`: the tag on its own is
+  still not a read cue; a new *After the fact fades* paragraph; an entry's Abstract stands on its own and gives
+  the overall context; when the ledger is read. "The constraint is never restated as competing truth" becomes
+  "the two never compete: a change to the decision supersedes both".
+- **Lockstep:** `UPGRADE.md` row + `4.42.4 → 4.42.5` rung, README table, `MANIFEST.md` Semantic steps row;
+  `VERSION` → 4.42.5.
+- **Tool repo only:** ADR-0010 written and RFC-0007 promoted; the ledger's own header aligned; the Key Decision
+  `git-hook-fragment-dispatch` (ADR-0007), pinned `core` on 2026-09-18 to keep it in the read path, unpinned on
+  the same ruling.
+
+### Not in this release
+
+- **No `memory-lint` check.** Nothing mechanical detects an architectural proposal, so the scan rests on the
+  agent reading the protocol, as the declaration rule of v4.42.1 does. Nor does lint check that a live fact's
+  title carries the tag of the ADR that formalizes it; the protocol's `formalizes:` ↔ `(ADR-NNNN)` alignment
+  rule covers that.
+- **The report's alternative** — the review keeps tagged facts from fading, or leaves a one-line pointer in
+  `continuity.md` — is set aside by the ruling: every ADR would become a permanent per-session cost. A human
+  can still pin one decision `tier: core`.
+- **A default rule in the `instructions.md` template** (the report's second placement): that file is generated
+  once at enable and is the team's own afterwards, so the rule would reach new repositories only.
+
+### Verified
+
+- Python and Node suites: archive-fact 14 and 13 (three new in each), reconcile 42 in each, memory-lint 89 in
+  each, refresh-metadata 6 in each; `tests/*.sh` pass.
+- Both runtimes print byte-identical output for the same dry-run on this repository, and a fact whose title
+  wraps before its tag gets `(ADR-0010)` in its line.
+
+Targets: reconcile re-copies the archive-fact built-in, `DECAY.md`, `REVIEW.md` and `.agent/schema.md`; then
+the protocol semantic step. An adopted `docs/arch-decisions/ADR.md` is an `optional` row and is never
+re-copied, so its header is aligned by hand (rung step 3). No check changed, so `memory-lint` output is
+unchanged. Credit: a contributor's report with proposed text, an alternative, and the field instance behind it.
+
 ## Version 4.42.4, 11/23/2026
 
 > **The CI floor's checkout action leaves the retired Node 20 runtime (PATCH).** GitHub's runners have retired

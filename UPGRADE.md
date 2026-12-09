@@ -153,6 +153,7 @@ dev-numbered 4.22–4.25 — into a single MINOR over the released 4.21.0.)*
 | 4.42.2 | **The step-6 subject read starts with the window's commits (PATCH):** RFC-0006's measurement (2026-10-04) over every fact this repo ever archived as faded — nine of 67 faded archivals; one wrongful (`git-hook-fragment-dispatch`, two true sessions), eight correct release records. The v4.42.1 log search (backticked terms and title words in log text) found 0 of 2 true sessions: they describe the work in prose ("the pre-commit fragment"), not by the paths the fact names. The window's commits touching those paths found 2 of 2, and with hub files left out (paths touched by ≤ 5% of all commits) flagged nothing on the eight correct archivals. `REVIEW.md` step 6: commits first (`git log --since=<oldest window log> -- <paths>`), then logs; every hit held to the decision test — and a fact recording an event (a release shipped, work completed) is not kept alive by later work on the same code. `DECAY.md` §2 aligned. No protocol change; converges by re-copy of `REVIEW.md` and `DECAY.md` |
 | 4.42.3 | **The step-6 commit check, measured in the field (PATCH):** mercury-composable / mercury report (2026-10-04, on v4.42.2). In mercury-composable the check caught `conv-template-version-sweep` (`templates/*`, 1.1% of commits) but missed `snyk-retired-manifest-placeholders`: its retired modules' paths were touched by 15% of all commits and 1 of the window's 112 — the v4.12.20 release sweep that applied the rule undeclared — so the all-history 5% cut left them out. Three fixes, all verified on both repos' histories: a hub is a path busy over all history **and** in the window (more than 5% of each, at least two window commits — a path the window touched once is never a hub); the window starts at the full timestamp of the log before it (a bare `--since` date is completed with the current time of day: 6 vs 11 commits here, 108 vs 112 there); a commit without a log maps to the log carried by the next log-carrying commit in history, never the next log by file name. Schema: a fact that governs files names them in backticks. On the tool repo's RFC-0006 corpus the new cut keeps 2 of 2 true sessions and adds 6 flags across 5 of 8 correct archivals (all release records the decision test dismisses). No protocol change; converges by re-copy of `REVIEW.md` and `.agent/schema.md` |
 | 4.42.4 | **The CI floor's checkout action leaves the retired Node 20 runtime (PATCH):** found in the Mercury family (2026-11-23, on v4.42.3). GitHub's runners have retired the Node 20 runtime for JavaScript actions: a Node 20 action is run on Node 24 and the job carries a deprecation warning. The GitHub floor checked the repository out with `actions/checkout@v4`, which declares Node 20, so every enabled GitHub repository showed the warning on every push and pull request. A workflow does not choose an action's runtime — the action declares it in its own `action.yml`, and `node24` is the newest GitHub offers — so the floor moves to `actions/checkout@v7`. The releases in between change nothing the floor does: v5 is the move to Node 24, v6 keeps the persisted credentials in a file of their own, v7 refuses a fork's pull request under `pull_request_target` and `workflow_run`; the floor runs on `push` and `pull_request`, fetches full history and never pushes. The GitLab and Azure DevOps floors use no GitHub action and are unchanged. A self-hosted runner needs Actions Runner 2.327.1 or later. No protocol change; converges by re-copy of `.github/workflows/agent-memory.yml` |
+| 4.42.5 | **Once its fact has faded, the ADR is the authoritative source — the ledger is scanned before an architectural change (PATCH):** a contributor's report (issue #25, 2026-12-08, on v4.42.4): a settled Key Decision is rarely referenced again, so the review archives it together with its `(ADR-NNNN)` tag, and afterwards nothing an agent reads at session start points to the ledger — it can propose a change that conflicts with an accepted ADR without having read it. The tool's own text made the gap wider than reported: the tag was documented as a pointer for humans and not a cue to open the ledger, the `DECAY.md` §10 write-time check scanned live facts only, and supersession was keyed on a tagged fact that no longer existed. The maintainer's ruling: a fact realized by an ADR can fade, and the ADR becomes the authoritative source — that is the purpose of an ADR (RFC-0007 option a → ADR-0010). So the fade stays, and the protocol (*Work from intent*) has the agent scan the ledger and the register's open proposals before proposing an architectural change — a new or changed Key Decision or Architectural Invariant, the design of a feature that may change the architecture, or anything else that would warrant an ADR; routine work such as a bug fix is not a trigger. A change that conflicts with an accepted ADR proposes a superseding one. A fact that fades this way keeps its `(ADR-NNNN)` number: `archive-fact` reads the ledger's `formalizes:` links and guarantees the number in the archive index line. `DECAY.md` §10 and §12, `REVIEW.md` steps 4 and 10 (an `ADR handover` line in the summary), `.agent/schema.md` and the ledger skeleton follow. No memory-lint check and no memory-file shape changed. Protocol text changed → semantic row |
 
 
 Each enabled repo records what it is on in **`.agent/version.md`**:
@@ -2846,3 +2847,68 @@ four repositories had moved the line by hand before this release.
 
 **Verify:** the next push or pull request runs the `memory` job with no Node.js deprecation annotation;
 `memory-lint` output is unchanged by the upgrade (no check changed); the reconcile converges.
+
+## Rung: 4.42.4 → 4.42.5 — once its fact has faded, the ADR is the authoritative source; the ledger is scanned before an architectural change (PATCH)
+
+**What changed:** a contributor's report (issue #25, 2026-12-08, on v4.42.4). A settled decision is rarely
+referenced again, so its Key Decision fades and the review archives it together with its `(ADR-NNNN)` tag. From
+then on nothing an agent reads at session start points to the ledger, and it can propose a change that conflicts
+with an accepted ADR without having read it. The reporter's project had five settled facts archived in one
+review, four of them backed by ADRs. The tool's own text made the gap wider than reported: the tag was
+documented as a pointer for humans and not a cue to open the ledger, the `DECAY.md` §10 write-time check scanned
+live facts only, and supersession was keyed on a tagged fact that no longer existed.
+
+The maintainer's ruling set the frame (RFC-0007 option a → ADR-0010): a fact realized by an ADR can fade, and
+the ADR becomes the authoritative source — that is the purpose of an ADR. So the fade stays. Keeping tagged
+facts from fading, or leaving a pointer line in `continuity.md`, would make every ADR a permanent per-session
+cost; a human can still pin one decision `tier: core`.
+
+- **Protocol** (*Work from intent*): if the ledger exists, scan it before proposing an architectural change
+  (the Design altitude) — a new or changed Key Decision or Architectural Invariant, the design of a feature
+  that may change the architecture, or anything else that would warrant an ADR. Routine work such as a bug fix
+  is not a trigger. Read headings and status first, then the entries in the area, and the register's open
+  proposals. A Key Decision that an ADR formalizes fades and is archived like any other fact, keeping its
+  `(ADR-NNNN)` number in the archive; the accepted ADR is then the authoritative source. A change that
+  conflicts with an accepted ADR proposes a superseding one. The read is triggered by that event, never by
+  session start, so the ledger keeps its zero default token cost.
+- **`archive-fact` (both runtimes):** a fact that an ADR formalizes keeps its number. The helper reads the
+  `formalizes: <id>` links in `docs/arch-decisions/ADR.md`; when an id being archived is named by one, its
+  `INDEX.md` line always carries `(ADR-NNNN)` — added when the derived line or the `--note` lacks it — and the
+  output ends with an `ADR handover` list. Without it the number was often lost: the derived line is the first
+  90 characters of the fact, and a tag on a title's second line never reached it. No ledger, no change in
+  behavior.
+- **`DECAY.md` §10:** the write-time contradiction check also scans the ledger's accepted entries in the area,
+  and a conflict with an accepted ADR — its fact live or archived — proposes a superseding ADR. **§12:** a fact
+  that an ADR formalizes is not exempt from decay.
+- **`REVIEW.md` step 4:** a tagged fact archives like any other and its `INDEX.md` line must carry the number
+  (by hand, write it). **Step 10:** the summary gains an `ADR handover` line naming each such fact and its ADR.
+- **`.agent/schema.md`** and the ledger skeleton (`templates/docs/arch-decisions/ADR.md`): the tag alone is
+  still not a read cue; after the fact fades the ledger is the authoritative source; an entry's Abstract stands
+  on its own and gives the overall context; when the ledger is read.
+
+No `memory-lint` check and no memory-file shape changed.
+
+**Steps:**
+
+1. **Reconcile** (or hand-walk `MANIFEST.md`): re-copies the archive-fact built-in (both runtimes, tests,
+   `SKILL.md`), `DECAY.md`, `REVIEW.md` and `.agent/schema.md`. Hooks and CI floors are unchanged; the skill's
+   description did not change, so adapters need no re-sync.
+2. **Protocol text changed — the mandated Semantic step:** if the target's `memory/PROTOCOL.md` is
+   byte-identical to the **4.42.4** template, re-copy it. If customized, arbitrate per `ENABLE.md` §5i: the ADR
+   paragraph of *Work from intent* gains the scan-before-an-architectural-change rule, says `(ADR-NNNN)` tags
+   sit on continuity *facts*, and keys supersession on a conflict with an accepted ADR — never drop local
+   directives. A local rule that already says this (the reporter's project carries one in
+   `memory/instructions.md`) may shrink to a pointer to the protocol text; the human decides.
+3. **Optional by hand, only where the governance pair is adopted.** The ledger is an `optional` row, so an
+   existing `docs/arch-decisions/ADR.md` is never re-copied: bring its header's *Map, don't duplicate* paragraph
+   in line with the skeleton (the new *After the fact fades* paragraph, and the Abstract line of the format
+   block). Read each accepted entry's Abstract once: it must state the decision without the fact. A Key
+   Decision that was pinned `tier: core` only to keep an ADR-backed decision in the per-session read path may
+   be unpinned — the human decides, fact by fact. Facts archived before this release keep the index line they
+   have; add a missing `(ADR-NNNN)` by hand where the team wants the search to land.
+4. **Stamp** `.agent/version.md` → `version: 4.42.5`, `last_upgraded: <today>`, preserving `enabled_with` and
+   `mode`. Use an edit/read-before-write path, never truncate first.
+
+**Verify:** `memory-lint` output is unchanged by the upgrade (no check changed); the reconcile converges;
+`archive-fact --id <a fact an ADR formalizes> --dry-run` shows `(ADR-NNNN)` in the line and an `ADR handover`
+list; the next review that archives such a fact records an `ADR handover` line in its `## Memory Review` block.

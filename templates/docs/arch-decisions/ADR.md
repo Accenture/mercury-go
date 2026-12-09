@@ -3,7 +3,8 @@
 > **For humans.** This is the project's governance-facing log of significant, durable
 > **architecture decisions** — one decision per entry, with its rationale and the
 > trade-offs it accepts. It is read **on demand**, not part of the per-session agent
-> read path, so it adds **zero default token cost**. **Proposals are not ADRs:** work under
+> read path, so it adds **zero default token cost**; an agent scans it before proposing an
+> architectural change. **Proposals are not ADRs:** work under
 > consideration lives in the sibling register `RFC.md` (`RFC-NNNN`, its own sequence) and
 > reaches this ledger only on acceptance.
 
@@ -14,13 +15,24 @@ that is expensive to reverse and that a newcomer or auditor needs the reasoning 
 is the **Design** altitude of the VBDI loop made durable: Current State → Vision → Blueprint
 → **Design** → Implementation → Feedback.
 
-**Map, don't duplicate.** The live constraint text stays in `memory/continuity.md`
-(`## Architectural Invariants` / `## Key Decisions`) — the *what* that holds *now*, carries an
-`id`, and is read every session. An ADR is the durable *why*: context, alternatives, and
-consequences. They cross-link: `formalizes:` here points to the continuity `id`, and each
-invariant/decision carries a visible `(ADR-NNNN)` tag in its title (a pointer for humans —
-**not** a cue for the agent to open this file). The constraint is never restated as
-competing truth.
+**Map, don't duplicate.** While its fact is live, the constraint text stays in
+`memory/continuity.md` (`## Architectural Invariants` / `## Key Decisions`) — the *what* that
+holds *now*, carries an `id`, and is read every session — and the ADR is the durable *why*:
+context, alternatives, and consequences. They cross-link: `formalizes:` here points to the
+continuity `id`, and each invariant/decision carries a visible `(ADR-NNNN)` tag in its title
+(a pointer for humans — on its own **not** a cue for the agent to open this file). The two
+never compete: a change to the decision supersedes both.
+
+**After the fact fades, this ledger is the authoritative source.** An invariant never decays,
+but a Key Decision that an ADR formalizes fades and is archived like any other fact, carrying
+its `(ADR-NNNN)` number into the archive; from then on the accepted ADR states the decision —
+that is the purpose of an ADR. So an entry's **Abstract stands on its own** (it gives the
+overall context: what was decided and its scope, complete without the fact), and an agent
+scans this ledger — headings and status first, then the entries in the area, plus `RFC.md` for
+open proposals — **before proposing an architectural change**: a new or changed Key Decision
+or Architectural Invariant, the design of a feature that may change the architecture, or
+anything else that would warrant an ADR. Routine work such as a bug fix is not a trigger. A
+change that conflicts with an accepted ADR proposes a superseding one.
 
 ## Lifecycle (mirrors `DECAY.md` §9)
 
@@ -41,7 +53,8 @@ competing truth.
 **Status:** Accepted · **Date:** YYYY-MM-DDThh:mm:ss.mmmZ · **Serves:** <vision-id>
 <!-- id: adr-NNNN | status: accepted | formalizes: <continuity-id> -->
 
-**Abstract.** One paragraph: what was decided and its scope.
+**Abstract.** One paragraph giving the overall context: what was decided and its scope —
+complete on its own.
 
 **Rationale.** Why this, why now, the alternatives weighed, **and the consequences /
 trade-offs** the decision accepts.
