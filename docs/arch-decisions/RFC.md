@@ -40,8 +40,8 @@
 ---
 
 ## RFC-0007 — Once its fact has faded, the ADR is the authoritative source: read the ledger before a Design-altitude change
-**Status:** Open · **Raised:** 2026-12-09 · **Serves:** vision-agent-memory · **Thread:** `ledger-authority-after-fade`
-<!-- id: rfc-0007 | status: open | thread: ledger-authority-after-fade -->
+**Status:** Promoted → ADR-0010 · **Raised:** 2026-12-09 · **Serves:** vision-agent-memory · **Thread:** `ledger-authority-after-fade` (closed — shipped)
+<!-- id: rfc-0007 | status: promoted | adr: ADR-0010 | thread: ledger-authority-after-fade -->
 
 **Proposal.** Raised from a contributor's report (issue #25, 2026-12-08). A settled decision is rarely
 referenced again, so its Key Decision fades and the review archives it, `(ADR-NNNN)` tag included. From then
@@ -109,7 +109,20 @@ decision once the fact has faded? The ledger's "the constraint is never restated
 need rewording to match. (4) Should the review summary name each archived fact an ADR formalizes, and should
 its `archive/INDEX.md` line keep the `(ADR-NNNN)` number, so a search of the index lands on the ledger?
 
-**Resolution.** —
+**Resolution.** Maintainer go for option (a) (2026-12-09), shipped as **v4.42.5**, with the maintainer's
+answers to the four questions. (1) The trigger is an architectural change: a new or changed Key Decision or
+Architectural Invariant, the design of a feature that may change the architecture, or anything else that would
+warrant an ADR. Routine work such as a bug fix is not a trigger. (2) The rule names the register's open
+proposals. (3) An entry's Abstract stands on its own and gives the overall context; the ledger's "never
+restated as competing truth" now reads "the two never compete: a change to the decision supersedes both".
+(4) A fact that fades after an ADR recorded its decision keeps its `(ADR-NNNN)` number. The agent first took
+this to need no script change, because the archive index line is derived from the start of the fact's title;
+it does need one — the line is cut at 90 characters and a tag on the title's second line is lost — so
+`archive-fact` now reads the ledger's `formalizes:` links, adds the number when the line lacks it, and lists
+each handover, which the review summary names in an `ADR handover` line. The protocol paragraph differs from
+the draft above in order (the register is introduced before the rule that names it) and in the trigger's
+wording. **Promoted → ADR-0010 (2026-12-09)** on the maintainer's acceptance of option (a) — the accepted
+form is in `ADR.md`; this entry stays as the pointer.
 
 ## RFC-0006 — `[overdue-subject-seen]`: a memory-lint pointer from an overdue fact to the logs that mention its subject (measured: the diff, not the log text)
 **Status:** Open · **Raised:** 2026-10-04 · **Serves:** vision-agent-memory · **Thread:** `overdue-subject-seen-advisory`

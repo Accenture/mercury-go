@@ -7,7 +7,7 @@
 ## Project State
 
 - **project:** agent-memory
-- **status:** v4.42.4 — official Accenture open source in the Mercury family (graduated 2026-09-10; home `Accenture/mercury-go`, docs `accenture.github.io/mercury-go`); a vendor-neutral, no-code (markdown) shared-AI-memory + AI-enablement tool: backward memory (decay/review/archive), forward VBDI loop, cross-vendor skills layer, declarative enable/upgrade (MANIFEST reconcile), forge-aware ritual triggers (GitHub/GitLab/AzDO), the merge-scale thread layout (`memory/open-threads/`), and the stalled-thread human closure gate (`[thread-stale]` + `REVIEW.md` step 8). Detail: What's Been Built below; per-version history: `UPGRADE.md` + session logs.
+- **status:** v4.42.5 — official Accenture open source in the Mercury family (graduated 2026-09-10; home `Accenture/mercury-go`, docs `accenture.github.io/mercury-go`); a vendor-neutral, no-code (markdown) shared-AI-memory + AI-enablement tool: backward memory (decay/review/archive), forward VBDI loop, cross-vendor skills layer, declarative enable/upgrade (MANIFEST reconcile), forge-aware ritual triggers (GitHub/GitLab/AzDO), the merge-scale thread layout (`memory/open-threads/`), and the stalled-thread human closure gate (`[thread-stale]` + `REVIEW.md` step 8). Detail: What's Been Built below; per-version history: `UPGRADE.md` + session logs.
 - **last_enabled:** 2026-06-12
 - **last_review:** 2026-10-31 | through 2026-10-31-023756
 - **last_invariant_check:** 2026-08-22 | through 2026-08-22-174808 (all 6 confirmed by Eric — walkthrough with live-tree evidence; no-build-step wording refreshed)
@@ -61,7 +61,8 @@ GitHub Copilot, GPT/Codex agents, Zed AI, Gemini CLI.
 >
 > Each invariant's `(ADR-NNNN)` tag points to its full Architecture Decision Record in
 > `docs/arch-decisions/ADR.md` (rationale + trade-offs) — a **pointer for humans**. The invariant text here
-> is authoritative for the agent; **don't open `docs/arch-decisions/ADR.md` to orient** — read it on demand only.
+> is authoritative for the agent; **don't open `docs/arch-decisions/ADR.md` to orient** — read it on demand, and
+> scan it before proposing an architectural change (`memory/PROTOCOL.md` *Work from intent*, v4.42.5).
 
 - Target-repo scope only (ADR-0001) — never read/modify/move anything outside the resolved
   target-repo root (never `~`, `~/.claude/`, Application Support, AppData, system paths)
@@ -111,7 +112,7 @@ GitHub Copilot, GPT/Codex agents, Zed AI, Gemini CLI.
   **Org-home PR and release creation need the `acn-ericlaw` account** — the Enterprise Managed User
   account is refused for `createPullRequest` and lacks the `workflow` scope for releases (2026-09-10,
   2026-09-16/17): switch, create, switch back.
-  <!-- id: github-origin-mercury-go | created: 2026-09-10 | last_used: 2026-12-09 | uses: 27 | tier: active | supersedes: github-origin-git-ops | origin: 2026-09-10-152543 -->
+  <!-- id: github-origin-mercury-go | created: 2026-09-10 | last_used: 2026-12-09 | uses: 28 | tier: active | supersedes: github-origin-git-ops | origin: 2026-09-10-152543 -->
 - Git hook entrypoints dispatch ordered fragments (ADR-0007) — `.githooks/pre-commit` and
   `.githooks/post-commit` stay minimal and stable; executable `.githooks/<hook>.d/*` fragments run
   in C-locale filename order, all fragments run, and the first non-zero status is returned.
@@ -121,8 +122,8 @@ GitHub Copilot, GPT/Codex agents, Zed AI, Gemini CLI.
   authoritative source — that is the purpose of an ADR. ADR-0007 states this decision in full, so the fact
   decays by the ordinary rule again. (It was pinned `core` on 2026-09-18, after that day's review archived it
   as faded, to keep the live *what* in the per-session read path.) What prompts an agent to read the ledger
-  once a fact has faded is RFC-0007 (thread `ledger-authority-after-fade`).
-  <!-- id: git-hook-fragment-dispatch | created: 2026-08-20 | last_used: 2026-12-09 | uses: 9 | tier: active | origin: 2026-08-20-210047 -->
+  once a fact has faded is the protocol's *Work from intent* rule (`adr-authoritative-after-fade`, ADR-0010).
+  <!-- id: git-hook-fragment-dispatch | created: 2026-08-20 | last_used: 2026-12-09 | uses: 10 | tier: active | origin: 2026-08-20-210047 -->
 - **A long-stalled open thread is a signal for closure, rectified through a human gate — never
   auto-closed** (Eric, 2026-09-16; shipped v4.40.0). Unreferenced for more than
   `thread_stale_window` sessions (default 40), an unchecked thread is *stalled*: `memory-lint`
@@ -170,7 +171,7 @@ GitHub Copilot, GPT/Codex agents, Zed AI, Gemini CLI.
   resolves them once by hand (mercury holds six as of 2026-09-18). Adopted here the same day:
   `docs/arch-decisions/RFC.md` opened with RFC-0001…0004 (three from open threads, one proposing to
   formalize this rule as ADR-0008 — the maintainer's gate).
-  <!-- id: adr-ledger-decisions-only | created: 2026-09-18 | last_used: 2026-12-09 | uses: 10 | tier: active | origin: 2026-09-18-230858 -->
+  <!-- id: adr-ledger-decisions-only | created: 2026-09-18 | last_used: 2026-12-09 | uses: 11 | tier: active | origin: 2026-09-18-230858 -->
 - **The governance pair is an opt-in seed — offered once, never imposed (ADR-0009)** (Eric, 2026-09-18, RFC-0005;
   shipped v4.42.0). Sample `docs/arch-decisions/ADR.md` + `RFC.md` skeletons ship as `templates/`, but under a
   new MANIFEST policy `optional`: installed only on an explicit `--adopt <target>` (a `dir/` prefix adopts every
@@ -180,7 +181,7 @@ GitHub Copilot, GPT/Codex agents, Zed AI, Gemini CLI.
   the pair after a team deletes it — the "deliberately absent" shape `seed-copy` cannot express
   (`ot-seed-copy-deliberate-absence`, RFC-0002 option b, now concrete). Half the family adopted ledgers by
   hand before this existed (mercury-composable 24 ADRs + a register, mercury 18).
-  <!-- id: governance-pair-optional-seed | created: 2026-09-18 | last_used: 2026-09-18 | uses: 2 | tier: archive-candidate | origin: 2026-09-18-234620 -->
+  <!-- id: governance-pair-optional-seed | created: 2026-09-18 | last_used: 2026-12-09 | uses: 3 | tier: active | origin: 2026-09-18-234620 -->
 - **A fact consulted to make a decision is a use — declare it; a review reads for a faded fact's subject
   before archiving it** (maintainer, 2026-10-04, on the mercury-composable / mercury field report; shipped
   v4.42.1). *Relied on* = it shaped a decision (you would have decided differently without it); an edit
@@ -213,6 +214,22 @@ GitHub Copilot, GPT/Codex agents, Zed AI, Gemini CLI.
   Used at every rollout since: v4.41.2, v4.42.0, v4.42.1. Source logs: 2026-09-18-230858 (incident + rule),
   2026-09-18-215724 (`--forge github`), 2026-10-04-164714 (squash cleanup).
   <!-- id: family-upgrade-worktree-path | created: 2026-10-04 | last_used: 2026-11-24 | uses: 5 | tier: active | origin: 2026-10-04-165030 -->
+- **Once its fact has faded, the ADR is the authoritative source; the ledger is scanned before an
+  architectural change (ADR-0010)** (maintainer's ruling, 2026-12-09, on a contributor's report — issue #25;
+  RFC-0007 option a; shipped v4.42.5). A Key Decision that an ADR formalizes is not exempt from decay: it fades
+  and is archived like any other fact, with no pointer line left behind — "this is the purpose of an ADR".
+  Invariants still never decay. The ledger is not a session-start read, so the protocol (*Work from intent*)
+  has the agent scan it before proposing an architectural change — a new or changed Key Decision or
+  Architectural Invariant, the design of a feature that may change the architecture, or anything else that
+  would warrant an ADR; routine work such as a bug fix is not a trigger (the maintainer's line). It reads
+  headings and status first, then the entries in the area, plus the register's open proposals. A change that
+  conflicts with an accepted ADR proposes a superseding one. A fact that fades this way keeps its `(ADR-NNNN)`
+  number: `archive-fact` reads the ledger's `formalizes:` links and guarantees it in the archive index line.
+  An entry's Abstract stands on its own and gives the overall context; `DECAY.md` §10 checks a new fact
+  against accepted ADRs; the review names each handover in its summary. Set aside: keeping tagged facts from
+  fading, or leaving a pointer line (every ADR a permanent per-session cost) — a human can still pin one
+  decision `tier: core`. No `memory-lint` check detects an architectural proposal.
+  <!-- id: adr-authoritative-after-fade | created: 2026-12-09 | last_used: 2026-12-09 | uses: 1 | tier: working | origin: 2026-12-09-182445 -->
 
 ## Open Threads
 

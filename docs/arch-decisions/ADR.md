@@ -4,7 +4,8 @@
 > **architecture decisions** — one decision per entry, with its rationale and the
 > trade-offs it accepts. It is read **on demand**, not part of the per-session agent
 > read path, so it adds **zero default token cost** (the same footing as
-> `docs/DESIGN-*.md`). **Proposals are not ADRs:** work under consideration lives in the sibling
+> `docs/DESIGN-*.md`); an agent scans it before proposing an architectural change
+> (v4.42.5). **Proposals are not ADRs:** work under consideration lives in the sibling
 > register `RFC.md` (`RFC-NNNN`, its own sequence) and reaches this ledger only on acceptance (v4.41.2).
 
 ## What an ADR is (and is not)
@@ -15,13 +16,24 @@ reasoning behind. It is the **Design** altitude of the VBDI loop made durable
 (`docs/DESIGN-vbdi-lifecycle.md` §4): Current State → Vision → Blueprint → **Design**
 → Implementation → Feedback.
 
-**Map, don't duplicate.** The live constraint text stays in `memory/continuity.md`
-(`## Architectural Invariants` / `## Key Decisions`) — that is the *what* that holds
-*now*, carries an `id`, and is read every session. An ADR is the durable *why*:
-context, alternatives, and consequences. They cross-link: `formalizes:` here points to the
-continuity `id`, and each invariant/decision carries a visible `(ADR-NNNN)` tag in its title
-(a pointer for humans — **not** a cue for the agent to open this file). The constraint is
-never restated as competing truth.
+**Map, don't duplicate.** While its fact is live, the constraint text stays in
+`memory/continuity.md` (`## Architectural Invariants` / `## Key Decisions`) — that is the
+*what* that holds *now*, carries an `id`, and is read every session — and the ADR is the
+durable *why*: context, alternatives, and consequences. They cross-link: `formalizes:` here
+points to the continuity `id`, and each invariant/decision carries a visible `(ADR-NNNN)` tag
+in its title (a pointer for humans — on its own **not** a cue for the agent to open this
+file). The two never compete: a change to the decision supersedes both.
+
+**After the fact fades, this ledger is the authoritative source (ADR-0010, v4.42.5).** An
+invariant never decays, but a Key Decision that an ADR formalizes fades and is archived like
+any other fact, carrying its `(ADR-NNNN)` number into the archive; from then on the accepted
+ADR states the decision — that is the purpose of an ADR. So an entry's **Abstract stands on
+its own** (it gives the overall context: what was decided and its scope, complete without the
+fact), and an agent scans this ledger — headings and status first, then the entries in the
+area, plus `RFC.md` for open proposals — **before proposing an architectural change**: a new
+or changed Key Decision or Architectural Invariant, the design of a feature that may change
+the architecture, or anything else that would warrant an ADR. Routine work such as a bug fix
+is not a trigger. A change that conflicts with an accepted ADR proposes a superseding one.
 
 ## Lifecycle (mirrors `DECAY.md` §9)
 
@@ -41,7 +53,8 @@ never restated as competing truth.
 **Status:** Accepted · **Date:** YYYY-MM-DDThh:mm:ss.mmmZ · **Serves:** <vision-id>
 <!-- id: adr-NNNN | status: accepted | formalizes: <continuity-id> -->
 
-**Abstract.** One paragraph: what was decided and its scope.
+**Abstract.** One paragraph giving the overall context: what was decided and its scope —
+complete on its own.
 
 **Rationale.** Why this, why now, the alternatives weighed, **and the consequences /
 trade-offs** the decision accepts.
@@ -58,6 +71,49 @@ trade-offs** the decision accepts.
 > this log).
 
 ---
+
+## ADR-0010 — Once its fact has faded, the ADR is the authoritative source; the ledger is scanned before an architectural change
+**Status:** Accepted · **Date:** 2026-12-09T18:23:13.000Z · **Serves:** vision-agent-memory
+<!-- id: adr-0010 | status: accepted | formalizes: adr-authoritative-after-fade | proposed-as: RFC-0007 -->
+
+**Abstract.** A Key Decision that an ADR formalizes is not exempt from decay: it fades and is archived
+like any other fact, no pointer line is left in `continuity.md`, and from then on the accepted ADR is the
+authoritative statement of the decision. Architectural Invariants are unaffected — they never decay. A
+fact that fades this way carries its `(ADR-NNNN)` number: in its title while live, and in its archive
+index line afterwards, which `archive-fact` guarantees from the ledger's `formalizes:` link. The ledger is
+not a session-start read, so an agent scans it before proposing an architectural change — a new or changed
+Key Decision or Architectural Invariant, the design of a feature that may change the architecture, or
+anything else that would warrant an ADR. Routine work such as a bug fix is not a trigger. The agent reads
+headings and status first, then the entries in the area, together with the proposal register's open
+entries. A change that conflicts with an accepted ADR proposes a superseding ADR, whether or not the fact
+it formalizes is still live. An entry's Abstract therefore stands on its own and gives the overall
+context, and a review names each such handover in its summary. The rule lives in the protocol's *Work
+from intent*, in the tool's copy and in the copy installed into every enabled repository.
+
+**Rationale.** A contributor reported (issue #25) that a settled decision is rarely referenced again, so
+its Key Decision fades and the review archives it together with its `(ADR-NNNN)` tag; afterwards nothing
+in the session-start read path pointed to the ledger, and an agent could propose a change that conflicts
+with an accepted ADR without having read it. The tool's text made the gap wider than reported: the tag
+was documented as a pointer for humans and not a cue to open the ledger, the write-time contradiction
+check scanned live facts only, and supersession was keyed on a tagged fact that no longer existed. The
+maintainer's ruling set the frame: a fact realized by an ADR can fade and the ADR becomes the
+authoritative source — that is the purpose of an ADR. The maintainer also fixed the trigger as an
+architectural change, feature design that may change the architecture included and routine work excluded,
+and required that a fact which fades this way keep its ADR number. Alternatives weighed: the review keeps
+tagged facts from fading, or leaves a one-line pointer behind (rejected — every ADR becomes a permanent
+per-session cost, which is what an on-demand ledger exists to avoid; a human can still pin one decision
+`core`); a default rule in the `instructions.md` template (rejected — that file is generated once at
+enable and is the team's own afterwards, so the rule would reach new repositories only); leaving each team
+to add its own rule (rejected — each finds the gap by losing facts); relying on the reviewer to keep the
+number in the index line (rejected — the derived line is the first 90 characters of the fact, and a tag on
+a title's second line is lost). The protocol was chosen because it is the one tool-owned file in every
+session's read path and a Semantic step carries its text to existing adopters. **Trade-offs:** one more
+conditional paragraph in a file every session reads; an extra read at each architectural proposal, bounded
+by scanning headings before entries; the trigger relies on the agent recognising an architectural change,
+with no mechanical check behind it; `archive-fact` becomes the first helper to read the ledger (its
+`formalizes:` links only, never an entry's status); and an adopted ledger's header is an `optional` row
+that an upgrade never re-copies, so its wording is aligned by hand. Proposed as RFC-0007 and accepted by
+the maintainer as its option (a).
 
 ## ADR-0009 — The governance pair is an opt-in seed: offered once, never imposed (the `optional` policy)
 **Status:** Accepted · **Date:** 2026-09-18T23:50:01.095Z · **Serves:** vision-agent-memory
