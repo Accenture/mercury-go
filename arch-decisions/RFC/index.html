@@ -1667,6 +1667,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#rfc-0007-once-its-fact-has-faded-the-adr-is-the-authoritative-source-read-the-ledger-before-a-design-altitude-change" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RFC-0007 — Once its fact has faded, the ADR is the authoritative source: read the ledger before a Design-altitude change
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#rfc-0006-overdue-subject-seen-a-memory-lint-pointer-from-an-overdue-fact-to-the-logs-that-mention-its-subject-measured-the-diff-not-the-log-text" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1975,6 +1986,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#rfc-0007-once-its-fact-has-faded-the-adr-is-the-authoritative-source-read-the-ledger-before-a-design-altitude-change" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RFC-0007 — Once its fact has faded, the ADR is the authoritative source: read the ledger before a Design-altitude change
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#rfc-0006-overdue-subject-seen-a-memory-lint-pointer-from-an-overdue-fact-to-the-logs-that-mention-its-subject-measured-the-diff-not-the-log-text" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2097,6 +2119,72 @@ cost, the same footing as <code>ADR.md</code> and <code>docs/DESIGN-*.md</code>)
 <a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>**Resolution.** Empty while open; `Promoted → ADR-NNNN (date)` or `Withdrawn (date): &lt;reason&gt;`.
 </code></pre></div>
 <hr />
+<h2 id="rfc-0007-once-its-fact-has-faded-the-adr-is-the-authoritative-source-read-the-ledger-before-a-design-altitude-change">RFC-0007 — Once its fact has faded, the ADR is the authoritative source: read the ledger before a Design-altitude change<a class="headerlink" href="#rfc-0007-once-its-fact-has-faded-the-adr-is-the-authoritative-source-read-the-ledger-before-a-design-altitude-change" title="Permanent link">&para;</a></h2>
+<p><strong>Status:</strong> Open · <strong>Raised:</strong> 2026-12-09 · <strong>Serves:</strong> vision-agent-memory · <strong>Thread:</strong> <code>ledger-authority-after-fade</code></p>
+<!-- id: rfc-0007 | status: open | thread: ledger-authority-after-fade -->
+
+<p><strong>Proposal.</strong> Raised from a contributor's report (issue #25, 2026-12-08). A settled decision is rarely
+referenced again, so its Key Decision fades and the review archives it, <code>(ADR-NNNN)</code> tag included. From then
+on nothing an agent reads at session start points to the ledger, and it can propose a change that conflicts
+with an accepted ADR without having read it. The reporter's project had five settled facts archived in one
+review, four of them backed by ADRs, and added a rule to its own <code>memory/instructions.md</code>.</p>
+<p><strong>Ruling (maintainer, 2026-12-09) — the frame of this proposal, not one of its options.</strong> A fact realized by
+an ADR can fade, and the ADR becomes the authoritative source; that is the purpose of an ADR. The fade is
+intended. What is open is how the tool makes the ledger reachable at the moment it governs. Applied here the
+same day: <code>git-hook-fragment-dispatch</code> (ADR-0007), pinned <code>core</code> on 2026-09-18 to keep it in the per-session
+read path, is unpinned.</p>
+<p><strong>The gap, checked against the tool's own text (2026-12-09).</strong></p>
+<ul>
+<li><strong>ADR-backed Key Decisions fade.</strong> Only Architectural Invariants are pinned; a tagged Key Decision decays
+  like any fact (<code>archive_window</code> is 20 sessions). In this repo ADR-0007's fact was archived on 2026-09-18
+  and ADR-0009's is <code>archive-candidate</code>.</li>
+<li><strong>No rule sends an agent to the ledger before it designs.</strong> The schema and the ledger's header call the tag
+  "a pointer for humans" and not a cue for the agent to open the file. The one sanctioned read is while
+  writing an ADR ("the one time the on-demand ledger is opened during a session"). So the gap is wider than
+  reported: a live tag does not prompt the read either.</li>
+<li><strong>Once the fact is archived, no check covers the decision.</strong> Protocol step 4 retrieves from the archive
+  only "when the topic is unfamiliar", and an agent proposing a change does not know a decision exists.
+  <code>DECAY.md</code> §10 scans <code>core</code> facts and active Key Decisions, not the ledger. Supersession sync is keyed on
+  "an <code>(ADR-NNNN)</code>-tagged fact", which is no longer live.</li>
+<li><strong>The text states the opposite of the ruling for the faded case.</strong> "The constraint text in <code>continuity.md</code>
+  stays authoritative and is read every session" (schema) and "map, don't duplicate" (ledger header) hold
+  only while the fact is live.</li>
+<li><strong>The ledger can carry the authority.</strong> An entry's <strong>Abstract</strong> states what was decided and its scope;
+  ADR-0007's stands on its own.</li>
+</ul>
+<p>A decision would commit the project to a rule in the protocol's <em>Work from intent</em> (tool and target copies),
+supersession keyed on the ADR instead of the fact's tag, and the lockstep text: <code>DECAY.md</code> §10 and §12,
+<code>templates/.agent/schema.md</code>, the ledger header and its template, a <code>REVIEW.md</code> note that archiving a fact an
+ADR formalizes is the intended handover, and a release with an <code>UPGRADE.md</code> rung and a Semantic-steps row.
+Draft wording:</p>
+<blockquote>
+<p>Before proposing a change at the Design altitude — a new or changed Key Decision or Architectural
+Invariant, or anything that would warrant an ADR — scan <code>docs/arch-decisions/ADR.md</code> when it exists
+(headings and status first, then the entries in the area), and <code>RFC.md</code> for open proposals. An accepted
+ADR stays authoritative after its continuity fact has faded; a change that conflicts with one proposes a
+superseding ADR.</p>
+</blockquote>
+<p>The read is triggered by an event, not by session start, so the ledger keeps its zero default token cost.</p>
+<p><strong>Options.</strong> (a) <strong>The protocol rule above — the agent's recommendation.</strong> The protocol is the one file in
+every session's read path that the tool owns, and a Semantic-steps row carries the new sentence to an existing
+adopter on upgrade. The cost is one more conditional sentence in a file every session reads. (b) <strong>A default
+core rule in the <code>instructions.md</code> template</strong> (the report's second placement). <code>instructions.md</code> is
+<code>seed-generate</code>: written once at enable and the team's own afterwards, so the rule would reach new enables
+only, and <code>upgrades-additive</code> rules out rewriting an adopter's copy. (c) <strong>The review keeps <code>(ADR-NNNN)</code>-tagged
+facts from fading</strong> (the report's alternative). Set aside by the ruling: every ADR would become a permanent
+per-session cost (one family repo holds 24), which is what the ledger exists to avoid. A team that wants one
+decision kept live can already pin it <code>tier: core</code>. (d) <strong>The review leaves a one-line pointer in
+<code>continuity.md</code> when it archives a tagged fact</strong> (the second half of the report's alternative). The same
+growth as (c) at a lower rate, and a second place for the ledger's own headings. (e) <strong>Do nothing.</strong> A team
+adds the rule to its own <code>instructions.md</code>, as the reporter did — each after losing facts to find the gap.</p>
+<p><strong>Open questions for the maintainer.</strong> (1) The trigger: is "a new or changed Key Decision or Architectural
+Invariant, or anything that would warrant an ADR" the right line, or too wide for routine work? (2) Does the
+sentence name <code>RFC.md</code> as well, as the report proposes? The agent recommends yes: it is cheap and avoids a
+duplicate proposal. (3) Must an entry's <strong>Abstract</strong> stand on its own, since it is the only statement of the
+decision once the fact has faded? The ledger's "the constraint is never restated as competing truth" would
+need rewording to match. (4) Should the review summary name each archived fact an ADR formalizes, and should
+its <code>archive/INDEX.md</code> line keep the <code>(ADR-NNNN)</code> number, so a search of the index lands on the ledger?</p>
+<p><strong>Resolution.</strong> —</p>
 <h2 id="rfc-0006-overdue-subject-seen-a-memory-lint-pointer-from-an-overdue-fact-to-the-logs-that-mention-its-subject-measured-the-diff-not-the-log-text">RFC-0006 — <code>[overdue-subject-seen]</code>: a memory-lint pointer from an overdue fact to the logs that mention its subject (measured: the diff, not the log text)<a class="headerlink" href="#rfc-0006-overdue-subject-seen-a-memory-lint-pointer-from-an-overdue-fact-to-the-logs-that-mention-its-subject-measured-the-diff-not-the-log-text" title="Permanent link">&para;</a></h2>
 <p><strong>Status:</strong> Open · <strong>Raised:</strong> 2026-10-04 · <strong>Serves:</strong> vision-agent-memory · <strong>Thread:</strong> <code>overdue-subject-seen-advisory</code></p>
 <!-- id: rfc-0006 | status: open | thread: overdue-subject-seen-advisory -->
