@@ -111,16 +111,18 @@ GitHub Copilot, GPT/Codex agents, Zed AI, Gemini CLI.
   **Org-home PR and release creation need the `acn-ericlaw` account** — the Enterprise Managed User
   account is refused for `createPullRequest` and lacks the `workflow` scope for releases (2026-09-10,
   2026-09-16/17): switch, create, switch back.
-  <!-- id: github-origin-mercury-go | created: 2026-09-10 | last_used: 2026-12-01 | uses: 26 | tier: active | supersedes: github-origin-git-ops | origin: 2026-09-10-152543 -->
+  <!-- id: github-origin-mercury-go | created: 2026-09-10 | last_used: 2026-12-09 | uses: 27 | tier: active | supersedes: github-origin-git-ops | origin: 2026-09-10-152543 -->
 - Git hook entrypoints dispatch ordered fragments (ADR-0007) — `.githooks/pre-commit` and
   `.githooks/post-commit` stay minimal and stable; executable `.githooks/<hook>.d/*` fragments run
   in C-locale filename order, all fragments run, and the first non-zero status is returned.
   Agent-memory owns only its `50-` fragments; differently named fragments belong to other layers
   and upgrades preserve them.
-  **Pinned `core` by Eric (2026-09-18):** the 2026-09-18 review archived this fact as faded by the
-  deterministic rule (24 sessions unreferenced) while ADR-0007 still formalizes it; the maintainer chose to keep
-  the live *what* in the per-session read path — a human-set tier the review never overrides.
-  <!-- id: git-hook-fragment-dispatch | created: 2026-08-20 | last_used: 2026-09-18 | uses: 4 | tier: core | origin: 2026-08-20-210047 -->
+  **Unpinned by the maintainer (2026-12-09):** a fact realized by an ADR can fade, and the ADR becomes the
+  authoritative source — that is the purpose of an ADR. ADR-0007 states this decision in full, so the fact
+  decays by the ordinary rule again. (It was pinned `core` on 2026-09-18, after that day's review archived it
+  as faded, to keep the live *what* in the per-session read path.) What prompts an agent to read the ledger
+  once a fact has faded is RFC-0007 (thread `ledger-authority-after-fade`).
+  <!-- id: git-hook-fragment-dispatch | created: 2026-08-20 | last_used: 2026-12-09 | uses: 9 | tier: active | origin: 2026-08-20-210047 -->
 - **A long-stalled open thread is a signal for closure, rectified through a human gate — never
   auto-closed** (Eric, 2026-09-16; shipped v4.40.0). Unreferenced for more than
   `thread_stale_window` sessions (default 40), an unchecked thread is *stalled*: `memory-lint`
@@ -154,7 +156,7 @@ GitHub Copilot, GPT/Codex agents, Zed AI, Gemini CLI.
   `refresh-metadata`'s only input, so the fact would decay while live. This repo's 21 `thread-ot-…`
   files stay as they are. The `thread-` filename prefix itself is a parked backlog
   (`open-threads-filename-prefix`).
-  <!-- id: id-naming-no-kind-prefix | created: 2026-09-18 | last_used: 2026-12-01 | uses: 5 | tier: active | origin: 2026-09-18-215724 -->
+  <!-- id: id-naming-no-kind-prefix | created: 2026-09-18 | last_used: 2026-12-09 | uses: 6 | tier: active | origin: 2026-09-18-215724 -->
 - **The ADR ledger records decisions only; proposals live in an `RFC.md` register (ADR-0008)** (Eric, 2026-09-18,
   on the mercury-composable team's report; shipped v4.41.2). The protocol's old "propose a newer ADR …
   and wait for human approval" put non-decisions into the decision record — their ledger held five
@@ -168,7 +170,7 @@ GitHub Copilot, GPT/Codex agents, Zed AI, Gemini CLI.
   resolves them once by hand (mercury holds six as of 2026-09-18). Adopted here the same day:
   `docs/arch-decisions/RFC.md` opened with RFC-0001…0004 (three from open threads, one proposing to
   formalize this rule as ADR-0008 — the maintainer's gate).
-  <!-- id: adr-ledger-decisions-only | created: 2026-09-18 | last_used: 2026-10-05 | uses: 9 | tier: active | origin: 2026-09-18-230858 -->
+  <!-- id: adr-ledger-decisions-only | created: 2026-09-18 | last_used: 2026-12-09 | uses: 10 | tier: active | origin: 2026-09-18-230858 -->
 - **The governance pair is an opt-in seed — offered once, never imposed (ADR-0009)** (Eric, 2026-09-18, RFC-0005;
   shipped v4.42.0). Sample `docs/arch-decisions/ADR.md` + `RFC.md` skeletons ship as `templates/`, but under a
   new MANIFEST policy `optional`: installed only on an explicit `--adopt <target>` (a `dir/` prefix adopts every
