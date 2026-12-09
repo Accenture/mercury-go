@@ -112,7 +112,7 @@ GitHub Copilot, GPT/Codex agents, Zed AI, Gemini CLI.
   **Org-home PR and release creation need the `acn-ericlaw` account** — the Enterprise Managed User
   account is refused for `createPullRequest` and lacks the `workflow` scope for releases (2026-09-10,
   2026-09-16/17): switch, create, switch back.
-  <!-- id: github-origin-mercury-go | created: 2026-09-10 | last_used: 2026-12-09 | uses: 29 | tier: active | supersedes: github-origin-git-ops | origin: 2026-09-10-152543 -->
+  <!-- id: github-origin-mercury-go | created: 2026-09-10 | last_used: 2026-12-09 | uses: 30 | tier: active | supersedes: github-origin-git-ops | origin: 2026-09-10-152543 -->
 - Git hook entrypoints dispatch ordered fragments (ADR-0007) — `.githooks/pre-commit` and
   `.githooks/post-commit` stay minimal and stable; executable `.githooks/<hook>.d/*` fragments run
   in C-locale filename order, all fragments run, and the first non-zero status is returned.
@@ -231,7 +231,7 @@ GitHub Copilot, GPT/Codex agents, Zed AI, Gemini CLI.
   decision `tier: core`. No `memory-lint` check detects an architectural proposal. **A ledger header that says
   "read on demand" stays valid** (maintainer, 2026-12-09, at the family rollout): the trigger defines the
   demand, so an adopted ledger's header needs no edit.
-  <!-- id: adr-authoritative-after-fade | created: 2026-12-09 | last_used: 2026-12-09 | uses: 2 | tier: active | origin: 2026-12-09-182445 -->
+  <!-- id: adr-authoritative-after-fade | created: 2026-12-09 | last_used: 2026-12-09 | uses: 3 | tier: active | origin: 2026-12-09-182445 -->
 
 ## Open Threads
 
