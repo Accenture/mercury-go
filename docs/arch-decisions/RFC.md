@@ -39,6 +39,78 @@
 
 ---
 
+## RFC-0007 — Once its fact has faded, the ADR is the authoritative source: read the ledger before a Design-altitude change
+**Status:** Open · **Raised:** 2026-12-09 · **Serves:** vision-agent-memory · **Thread:** `ledger-authority-after-fade`
+<!-- id: rfc-0007 | status: open | thread: ledger-authority-after-fade -->
+
+**Proposal.** Raised from a contributor's report (issue #25, 2026-12-08). A settled decision is rarely
+referenced again, so its Key Decision fades and the review archives it, `(ADR-NNNN)` tag included. From then
+on nothing an agent reads at session start points to the ledger, and it can propose a change that conflicts
+with an accepted ADR without having read it. The reporter's project had five settled facts archived in one
+review, four of them backed by ADRs, and added a rule to its own `memory/instructions.md`.
+
+**Ruling (maintainer, 2026-12-09) — the frame of this proposal, not one of its options.** A fact realized by
+an ADR can fade, and the ADR becomes the authoritative source; that is the purpose of an ADR. The fade is
+intended. What is open is how the tool makes the ledger reachable at the moment it governs. Applied here the
+same day: `git-hook-fragment-dispatch` (ADR-0007), pinned `core` on 2026-09-18 to keep it in the per-session
+read path, is unpinned.
+
+**The gap, checked against the tool's own text (2026-12-09).**
+
+- **ADR-backed Key Decisions fade.** Only Architectural Invariants are pinned; a tagged Key Decision decays
+  like any fact (`archive_window` is 20 sessions). In this repo ADR-0007's fact was archived on 2026-09-18
+  and ADR-0009's is `archive-candidate`.
+- **No rule sends an agent to the ledger before it designs.** The schema and the ledger's header call the tag
+  "a pointer for humans" and not a cue for the agent to open the file. The one sanctioned read is while
+  writing an ADR ("the one time the on-demand ledger is opened during a session"). So the gap is wider than
+  reported: a live tag does not prompt the read either.
+- **Once the fact is archived, no check covers the decision.** Protocol step 4 retrieves from the archive
+  only "when the topic is unfamiliar", and an agent proposing a change does not know a decision exists.
+  `DECAY.md` §10 scans `core` facts and active Key Decisions, not the ledger. Supersession sync is keyed on
+  "an `(ADR-NNNN)`-tagged fact", which is no longer live.
+- **The text states the opposite of the ruling for the faded case.** "The constraint text in `continuity.md`
+  stays authoritative and is read every session" (schema) and "map, don't duplicate" (ledger header) hold
+  only while the fact is live.
+- **The ledger can carry the authority.** An entry's **Abstract** states what was decided and its scope;
+  ADR-0007's stands on its own.
+
+A decision would commit the project to a rule in the protocol's *Work from intent* (tool and target copies),
+supersession keyed on the ADR instead of the fact's tag, and the lockstep text: `DECAY.md` §10 and §12,
+`templates/.agent/schema.md`, the ledger header and its template, a `REVIEW.md` note that archiving a fact an
+ADR formalizes is the intended handover, and a release with an `UPGRADE.md` rung and a Semantic-steps row.
+Draft wording:
+
+> Before proposing a change at the Design altitude — a new or changed Key Decision or Architectural
+> Invariant, or anything that would warrant an ADR — scan `docs/arch-decisions/ADR.md` when it exists
+> (headings and status first, then the entries in the area), and `RFC.md` for open proposals. An accepted
+> ADR stays authoritative after its continuity fact has faded; a change that conflicts with one proposes a
+> superseding ADR.
+
+The read is triggered by an event, not by session start, so the ledger keeps its zero default token cost.
+
+**Options.** (a) **The protocol rule above — the agent's recommendation.** The protocol is the one file in
+every session's read path that the tool owns, and a Semantic-steps row carries the new sentence to an existing
+adopter on upgrade. The cost is one more conditional sentence in a file every session reads. (b) **A default
+core rule in the `instructions.md` template** (the report's second placement). `instructions.md` is
+`seed-generate`: written once at enable and the team's own afterwards, so the rule would reach new enables
+only, and `upgrades-additive` rules out rewriting an adopter's copy. (c) **The review keeps `(ADR-NNNN)`-tagged
+facts from fading** (the report's alternative). Set aside by the ruling: every ADR would become a permanent
+per-session cost (one family repo holds 24), which is what the ledger exists to avoid. A team that wants one
+decision kept live can already pin it `tier: core`. (d) **The review leaves a one-line pointer in
+`continuity.md` when it archives a tagged fact** (the second half of the report's alternative). The same
+growth as (c) at a lower rate, and a second place for the ledger's own headings. (e) **Do nothing.** A team
+adds the rule to its own `instructions.md`, as the reporter did — each after losing facts to find the gap.
+
+**Open questions for the maintainer.** (1) The trigger: is "a new or changed Key Decision or Architectural
+Invariant, or anything that would warrant an ADR" the right line, or too wide for routine work? (2) Does the
+sentence name `RFC.md` as well, as the report proposes? The agent recommends yes: it is cheap and avoids a
+duplicate proposal. (3) Must an entry's **Abstract** stand on its own, since it is the only statement of the
+decision once the fact has faded? The ledger's "the constraint is never restated as competing truth" would
+need rewording to match. (4) Should the review summary name each archived fact an ADR formalizes, and should
+its `archive/INDEX.md` line keep the `(ADR-NNNN)` number, so a search of the index lands on the ledger?
+
+**Resolution.** —
+
 ## RFC-0006 — `[overdue-subject-seen]`: a memory-lint pointer from an overdue fact to the logs that mention its subject (measured: the diff, not the log text)
 **Status:** Open · **Raised:** 2026-10-04 · **Serves:** vision-agent-memory · **Thread:** `overdue-subject-seen-advisory`
 <!-- id: rfc-0006 | status: open | thread: overdue-subject-seen-advisory -->
