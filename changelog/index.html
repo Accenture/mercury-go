@@ -9305,8 +9305,8 @@ the one tool-owned file in every session's read path (RFC-0007 option a → ADR-
 </ul>
 <p>Targets: reconcile re-copies the archive-fact built-in, <code>DECAY.md</code>, <code>REVIEW.md</code> and <code>.agent/schema.md</code>; then
 the protocol semantic step. An adopted <code>docs/arch-decisions/ADR.md</code> is an <code>optional</code> row and is never
-re-copied, so its header is aligned by hand (rung step 3). No check changed, so <code>memory-lint</code> output is
-unchanged. Credit: a contributor's report with proposed text, an alternative, and the field instance behind it.</p>
+re-copied; its header needs no edit, since one that says the ledger is read on demand is already valid (rung
+step 3). No check changed, so <code>memory-lint</code> output is unchanged. Credit: a contributor's report with proposed text, an alternative, and the field instance behind it.</p>
 <h2 id="version-4424-11232026">Version 4.42.4, 11/23/2026<a class="headerlink" href="#version-4424-11232026" title="Permanent link">&para;</a></h2>
 <blockquote>
 <p><strong>The CI floor's checkout action leaves the retired Node 20 runtime (PATCH).</strong> GitHub's runners have retired

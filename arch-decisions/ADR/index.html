@@ -2277,7 +2277,8 @@ conditional paragraph in a file every session reads; an extra read at each archi
 by scanning headings before entries; the trigger relies on the agent recognising an architectural change,
 with no mechanical check behind it; <code>archive-fact</code> becomes the first helper to read the ledger (its
 <code>formalizes:</code> links only, never an entry's status); and an adopted ledger's header is an <code>optional</code> row
-that an upgrade never re-copies, so its wording is aligned by hand. Proposed as RFC-0007 and accepted by
+that an upgrade never re-copies, so it keeps its own wording — which stays valid where it says the ledger is
+read on demand, because the trigger defines the demand. Proposed as RFC-0007 and accepted by
 the maintainer as its option (a).</p>
 <h2 id="adr-0009-the-governance-pair-is-an-opt-in-seed-offered-once-never-imposed-the-optional-policy">ADR-0009 — The governance pair is an opt-in seed: offered once, never imposed (the <code>optional</code> policy)<a class="headerlink" href="#adr-0009-the-governance-pair-is-an-opt-in-seed-offered-once-never-imposed-the-optional-policy" title="Permanent link">&para;</a></h2>
 <p><strong>Status:</strong> Accepted · <strong>Date:</strong> 2026-09-18T23:50:01.095Z · <strong>Serves:</strong> vision-agent-memory</p>
