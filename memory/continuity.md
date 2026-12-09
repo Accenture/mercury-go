@@ -112,7 +112,7 @@ GitHub Copilot, GPT/Codex agents, Zed AI, Gemini CLI.
   **Org-home PR and release creation need the `acn-ericlaw` account** — the Enterprise Managed User
   account is refused for `createPullRequest` and lacks the `workflow` scope for releases (2026-09-10,
   2026-09-16/17): switch, create, switch back.
-  <!-- id: github-origin-mercury-go | created: 2026-09-10 | last_used: 2026-12-09 | uses: 28 | tier: active | supersedes: github-origin-git-ops | origin: 2026-09-10-152543 -->
+  <!-- id: github-origin-mercury-go | created: 2026-09-10 | last_used: 2026-12-09 | uses: 29 | tier: active | supersedes: github-origin-git-ops | origin: 2026-09-10-152543 -->
 - Git hook entrypoints dispatch ordered fragments (ADR-0007) — `.githooks/pre-commit` and
   `.githooks/post-commit` stay minimal and stable; executable `.githooks/<hook>.d/*` fragments run
   in C-locale filename order, all fragments run, and the first non-zero status is returned.
@@ -181,7 +181,7 @@ GitHub Copilot, GPT/Codex agents, Zed AI, Gemini CLI.
   the pair after a team deletes it — the "deliberately absent" shape `seed-copy` cannot express
   (`ot-seed-copy-deliberate-absence`, RFC-0002 option b, now concrete). Half the family adopted ledgers by
   hand before this existed (mercury-composable 24 ADRs + a register, mercury 18).
-  <!-- id: governance-pair-optional-seed | created: 2026-09-18 | last_used: 2026-12-09 | uses: 3 | tier: active | origin: 2026-09-18-234620 -->
+  <!-- id: governance-pair-optional-seed | created: 2026-09-18 | last_used: 2026-12-09 | uses: 4 | tier: active | origin: 2026-09-18-234620 -->
 - **A fact consulted to make a decision is a use — declare it; a review reads for a faded fact's subject
   before archiving it** (maintainer, 2026-10-04, on the mercury-composable / mercury field report; shipped
   v4.42.1). *Relied on* = it shaped a decision (you would have decided differently without it); an edit
@@ -199,7 +199,7 @@ GitHub Copilot, GPT/Codex agents, Zed AI, Gemini CLI.
   `memory-lint` clean, and this repo's own `git-hook-fragment-dispatch` (archived 2026-09-18 although
   v4.40.1 and v4.41.0 changed its `50-` fragment in the window). RFC-0006 stays open for a path-based lint
   advisory.
-  <!-- id: declare-consulted-references | created: 2026-10-04 | last_used: 2026-10-05 | uses: 7 | tier: active | origin: 2026-10-04-162944 -->
+  <!-- id: declare-consulted-references | created: 2026-10-04 | last_used: 2026-10-05 | uses: 7 | tier: archive-candidate | origin: 2026-10-04-162944 -->
 - **A family-repo upgrade runs in a throwaway `git worktree` of `origin/main` — unconditionally, never in the
   checkout** (maintainer, adopted 2026-09-18; recorded as a Key Decision 2026-10-04). Why: in the v4.41.1
   rollout mercury-composable had an active session — a "clean, on main" snapshot went stale within a second of
@@ -213,7 +213,7 @@ GitHub Copilot, GPT/Codex agents, Zed AI, Gemini CLI.
   (ancestry — or tree equality with the squash commit where the repo squash-merges, as mercury-composable does).
   Used at every rollout since: v4.41.2, v4.42.0, v4.42.1. Source logs: 2026-09-18-230858 (incident + rule),
   2026-09-18-215724 (`--forge github`), 2026-10-04-164714 (squash cleanup).
-  <!-- id: family-upgrade-worktree-path | created: 2026-10-04 | last_used: 2026-11-24 | uses: 5 | tier: active | origin: 2026-10-04-165030 -->
+  <!-- id: family-upgrade-worktree-path | created: 2026-10-04 | last_used: 2026-12-09 | uses: 6 | tier: active | origin: 2026-10-04-165030 -->
 - **Once its fact has faded, the ADR is the authoritative source; the ledger is scanned before an
   architectural change (ADR-0010)** (maintainer's ruling, 2026-12-09, on a contributor's report — issue #25;
   RFC-0007 option a; shipped v4.42.5). A Key Decision that an ADR formalizes is not exempt from decay: it fades
@@ -228,8 +228,10 @@ GitHub Copilot, GPT/Codex agents, Zed AI, Gemini CLI.
   An entry's Abstract stands on its own and gives the overall context; `DECAY.md` §10 checks a new fact
   against accepted ADRs; the review names each handover in its summary. Set aside: keeping tagged facts from
   fading, or leaving a pointer line (every ADR a permanent per-session cost) — a human can still pin one
-  decision `tier: core`. No `memory-lint` check detects an architectural proposal.
-  <!-- id: adr-authoritative-after-fade | created: 2026-12-09 | last_used: 2026-12-09 | uses: 1 | tier: working | origin: 2026-12-09-182445 -->
+  decision `tier: core`. No `memory-lint` check detects an architectural proposal. **A ledger header that says
+  "read on demand" stays valid** (maintainer, 2026-12-09, at the family rollout): the trigger defines the
+  demand, so an adopted ledger's header needs no edit.
+  <!-- id: adr-authoritative-after-fade | created: 2026-12-09 | last_used: 2026-12-09 | uses: 2 | tier: active | origin: 2026-12-09-182445 -->
 
 ## Open Threads
 
