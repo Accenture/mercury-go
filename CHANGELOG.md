@@ -90,8 +90,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Targets: reconcile re-copies the archive-fact built-in, `DECAY.md`, `REVIEW.md` and `.agent/schema.md`; then
 the protocol semantic step. An adopted `docs/arch-decisions/ADR.md` is an `optional` row and is never
-re-copied, so its header is aligned by hand (rung step 3). No check changed, so `memory-lint` output is
-unchanged. Credit: a contributor's report with proposed text, an alternative, and the field instance behind it.
+re-copied; its header needs no edit, since one that says the ledger is read on demand is already valid (rung
+step 3). No check changed, so `memory-lint` output is unchanged. Credit: a contributor's report with proposed text, an alternative, and the field instance behind it.
 
 ## Version 4.42.4, 11/23/2026
 

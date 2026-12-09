@@ -2900,9 +2900,11 @@ No `memory-lint` check and no memory-file shape changed.
    directives. A local rule that already says this (the reporter's project carries one in
    `memory/instructions.md`) may shrink to a pointer to the protocol text; the human decides.
 3. **Optional by hand, only where the governance pair is adopted.** The ledger is an `optional` row, so an
-   existing `docs/arch-decisions/ADR.md` is never re-copied: bring its header's *Map, don't duplicate* paragraph
-   in line with the skeleton (the new *After the fact fades* paragraph, and the Abstract line of the format
-   block). Read each accepted entry's Abstract once: it must state the decision without the fact. A Key
+   existing `docs/arch-decisions/ADR.md` is never re-copied. **Its header needs no edit:** a header that says
+   the ledger is read *on demand* is already valid, because the trigger defines the demand (maintainer,
+   2026-12-09, at the family rollout). A team that wants the skeleton's wording may take it — the *After the
+   fact fades* paragraph and the Abstract line of the format block — but nothing depends on it. Read each
+   accepted entry's Abstract once: it must state the decision without the fact. A Key
    Decision that was pinned `tier: core` only to keep an ADR-backed decision in the per-session read path may
    be unpinned — the human decides, fact by fact. Facts archived before this release keep the index line they
    have; add a missing `(ADR-NNNN)` by hand where the team wants the search to land.

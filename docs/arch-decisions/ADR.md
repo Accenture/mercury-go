@@ -112,7 +112,8 @@ conditional paragraph in a file every session reads; an extra read at each archi
 by scanning headings before entries; the trigger relies on the agent recognising an architectural change,
 with no mechanical check behind it; `archive-fact` becomes the first helper to read the ledger (its
 `formalizes:` links only, never an entry's status); and an adopted ledger's header is an `optional` row
-that an upgrade never re-copies, so its wording is aligned by hand. Proposed as RFC-0007 and accepted by
+that an upgrade never re-copies, so it keeps its own wording — which stays valid where it says the ledger is
+read on demand, because the trigger defines the demand. Proposed as RFC-0007 and accepted by
 the maintainer as its option (a).
 
 ## ADR-0009 — The governance pair is an opt-in seed: offered once, never imposed (the `optional` policy)
