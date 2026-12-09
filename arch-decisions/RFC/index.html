@@ -2120,8 +2120,8 @@ cost, the same footing as <code>ADR.md</code> and <code>docs/DESIGN-*.md</code>)
 </code></pre></div>
 <hr />
 <h2 id="rfc-0007-once-its-fact-has-faded-the-adr-is-the-authoritative-source-read-the-ledger-before-a-design-altitude-change">RFC-0007 — Once its fact has faded, the ADR is the authoritative source: read the ledger before a Design-altitude change<a class="headerlink" href="#rfc-0007-once-its-fact-has-faded-the-adr-is-the-authoritative-source-read-the-ledger-before-a-design-altitude-change" title="Permanent link">&para;</a></h2>
-<p><strong>Status:</strong> Open · <strong>Raised:</strong> 2026-12-09 · <strong>Serves:</strong> vision-agent-memory · <strong>Thread:</strong> <code>ledger-authority-after-fade</code></p>
-<!-- id: rfc-0007 | status: open | thread: ledger-authority-after-fade -->
+<p><strong>Status:</strong> Promoted → ADR-0010 · <strong>Raised:</strong> 2026-12-09 · <strong>Serves:</strong> vision-agent-memory · <strong>Thread:</strong> <code>ledger-authority-after-fade</code> (closed — shipped)</p>
+<!-- id: rfc-0007 | status: promoted | adr: ADR-0010 | thread: ledger-authority-after-fade -->
 
 <p><strong>Proposal.</strong> Raised from a contributor's report (issue #25, 2026-12-08). A settled decision is rarely
 referenced again, so its Key Decision fades and the review archives it, <code>(ADR-NNNN)</code> tag included. From then
@@ -2184,7 +2184,20 @@ duplicate proposal. (3) Must an entry's <strong>Abstract</strong> stand on its o
 decision once the fact has faded? The ledger's "the constraint is never restated as competing truth" would
 need rewording to match. (4) Should the review summary name each archived fact an ADR formalizes, and should
 its <code>archive/INDEX.md</code> line keep the <code>(ADR-NNNN)</code> number, so a search of the index lands on the ledger?</p>
-<p><strong>Resolution.</strong> —</p>
+<p><strong>Resolution.</strong> Maintainer go for option (a) (2026-12-09), shipped as <strong>v4.42.5</strong>, with the maintainer's
+answers to the four questions. (1) The trigger is an architectural change: a new or changed Key Decision or
+Architectural Invariant, the design of a feature that may change the architecture, or anything else that would
+warrant an ADR. Routine work such as a bug fix is not a trigger. (2) The rule names the register's open
+proposals. (3) An entry's Abstract stands on its own and gives the overall context; the ledger's "never
+restated as competing truth" now reads "the two never compete: a change to the decision supersedes both".
+(4) A fact that fades after an ADR recorded its decision keeps its <code>(ADR-NNNN)</code> number. The agent first took
+this to need no script change, because the archive index line is derived from the start of the fact's title;
+it does need one — the line is cut at 90 characters and a tag on the title's second line is lost — so
+<code>archive-fact</code> now reads the ledger's <code>formalizes:</code> links, adds the number when the line lacks it, and lists
+each handover, which the review summary names in an <code>ADR handover</code> line. The protocol paragraph differs from
+the draft above in order (the register is introduced before the rule that names it) and in the trigger's
+wording. <strong>Promoted → ADR-0010 (2026-12-09)</strong> on the maintainer's acceptance of option (a) — the accepted
+form is in <code>ADR.md</code>; this entry stays as the pointer.</p>
 <h2 id="rfc-0006-overdue-subject-seen-a-memory-lint-pointer-from-an-overdue-fact-to-the-logs-that-mention-its-subject-measured-the-diff-not-the-log-text">RFC-0006 — <code>[overdue-subject-seen]</code>: a memory-lint pointer from an overdue fact to the logs that mention its subject (measured: the diff, not the log text)<a class="headerlink" href="#rfc-0006-overdue-subject-seen-a-memory-lint-pointer-from-an-overdue-fact-to-the-logs-that-mention-its-subject-measured-the-diff-not-the-log-text" title="Permanent link">&para;</a></h2>
 <p><strong>Status:</strong> Open · <strong>Raised:</strong> 2026-10-04 · <strong>Serves:</strong> vision-agent-memory · <strong>Thread:</strong> <code>overdue-subject-seen-advisory</code></p>
 <!-- id: rfc-0006 | status: open | thread: overdue-subject-seen-advisory -->
