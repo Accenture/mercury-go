@@ -7,7 +7,7 @@
 ## Project State
 
 - **project:** agent-memory
-- **status:** v4.42.5 — official Accenture open source in the Mercury family (graduated 2026-09-10; home `Accenture/mercury-go`, docs `accenture.github.io/mercury-go`); a vendor-neutral, no-code (markdown) shared-AI-memory + AI-enablement tool: backward memory (decay/review/archive), forward VBDI loop, cross-vendor skills layer, declarative enable/upgrade (MANIFEST reconcile), forge-aware ritual triggers (GitHub/GitLab/AzDO), the merge-scale thread layout (`memory/open-threads/`), and the stalled-thread human closure gate (`[thread-stale]` + `REVIEW.md` step 8). Detail: What's Been Built below; per-version history: `UPGRADE.md` + session logs.
+- **status:** v4.42.6 — official Accenture open source in the Mercury family (graduated 2026-09-10; home `Accenture/mercury-go`, docs `accenture.github.io/mercury-go`); a vendor-neutral, no-code (markdown) shared-AI-memory + AI-enablement tool: backward memory (decay/review/archive), forward VBDI loop, cross-vendor skills layer, declarative enable/upgrade (MANIFEST reconcile), forge-aware ritual triggers (GitHub/GitLab/AzDO), the merge-scale thread layout (`memory/open-threads/`), and the stalled-thread human closure gate (`[thread-stale]` + `REVIEW.md` step 8). Detail: What's Been Built below; per-version history: `UPGRADE.md` + session logs.
 - **last_enabled:** 2026-06-12
 - **last_review:** 2026-10-31 | through 2026-10-31-023756
 - **last_invariant_check:** 2026-08-22 | through 2026-08-22-174808 (all 6 confirmed by Eric — walkthrough with live-tree evidence; no-build-step wording refreshed)
@@ -231,7 +231,7 @@ GitHub Copilot, GPT/Codex agents, Zed AI, Gemini CLI.
   decision `tier: core`. No `memory-lint` check detects an architectural proposal. **A ledger header that says
   "read on demand" stays valid** (maintainer, 2026-12-09, at the family rollout): the trigger defines the
   demand, so an adopted ledger's header needs no edit.
-  <!-- id: adr-authoritative-after-fade | created: 2026-12-09 | last_used: 2026-12-09 | uses: 3 | tier: active | origin: 2026-12-09-182445 -->
+  <!-- id: adr-authoritative-after-fade | created: 2026-12-09 | last_used: 2026-12-11 | uses: 4 | tier: active | origin: 2026-12-09-182445 -->
 
 ## Open Threads
 
