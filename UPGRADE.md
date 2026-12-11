@@ -155,6 +155,7 @@ dev-numbered 4.22–4.25 — into a single MINOR over the released 4.21.0.)*
 | 4.42.4 | **The CI floor's checkout action leaves the retired Node 20 runtime (PATCH):** found in the Mercury family (2026-11-23, on v4.42.3). GitHub's runners have retired the Node 20 runtime for JavaScript actions: a Node 20 action is run on Node 24 and the job carries a deprecation warning. The GitHub floor checked the repository out with `actions/checkout@v4`, which declares Node 20, so every enabled GitHub repository showed the warning on every push and pull request. A workflow does not choose an action's runtime — the action declares it in its own `action.yml`, and `node24` is the newest GitHub offers — so the floor moves to `actions/checkout@v7`. The releases in between change nothing the floor does: v5 is the move to Node 24, v6 keeps the persisted credentials in a file of their own, v7 refuses a fork's pull request under `pull_request_target` and `workflow_run`; the floor runs on `push` and `pull_request`, fetches full history and never pushes. The GitLab and Azure DevOps floors use no GitHub action and are unchanged. A self-hosted runner needs Actions Runner 2.327.1 or later. No protocol change; converges by re-copy of `.github/workflows/agent-memory.yml` |
 | 4.42.5 | **Once its fact has faded, the ADR is the authoritative source — the ledger is scanned before an architectural change (PATCH):** a contributor's report (issue #25, 2026-12-08, on v4.42.4): a settled Key Decision is rarely referenced again, so the review archives it together with its `(ADR-NNNN)` tag, and afterwards nothing an agent reads at session start points to the ledger — it can propose a change that conflicts with an accepted ADR without having read it. The tool's own text made the gap wider than reported: the tag was documented as a pointer for humans and not a cue to open the ledger, the `DECAY.md` §10 write-time check scanned live facts only, and supersession was keyed on a tagged fact that no longer existed. The maintainer's ruling: a fact realized by an ADR can fade, and the ADR becomes the authoritative source — that is the purpose of an ADR (RFC-0007 option a → ADR-0010). So the fade stays, and the protocol (*Work from intent*) has the agent scan the ledger and the register's open proposals before proposing an architectural change — a new or changed Key Decision or Architectural Invariant, the design of a feature that may change the architecture, or anything else that would warrant an ADR; routine work such as a bug fix is not a trigger. A change that conflicts with an accepted ADR proposes a superseding one. A fact that fades this way keeps its `(ADR-NNNN)` number: `archive-fact` reads the ledger's `formalizes:` links and guarantees the number in the archive index line. `DECAY.md` §10 and §12, `REVIEW.md` steps 4 and 10 (an `ADR handover` line in the summary), `.agent/schema.md` and the ledger skeleton follow. No memory-lint check and no memory-file shape changed. Protocol text changed → semantic row |
 | 4.42.6 | **`archive-fact` builds no pattern from ledger text (PATCH):** a field static-analysis scan (Snyk Code, CWE-400; 2026-12-11, on v4.42.5) reported a Regular Expression Denial of Service path in `archive-fact.mjs`: `with_adr`, added in v4.42.5, put the ADR number read from the ledger into `new RegExp(…)`, and the scanner traces the `--root` argument through the ledger file to that call. The value could not carry a pattern — the ledger read keeps digits only, so the text is always `ADR-` and a number, and the expression built from it has no repetition — but the line's safety rested on a filter in another function, the Node port had dropped the escape its Python original applied, and a field pipeline gates on the finding. Both runtimes now find the note's ADR numbers with a fixed pattern and compare them with the ledger's number as text; nothing read from a file is compiled. Output is unchanged, except that Python now uses ASCII word boundaries as Node does (a note with a non-ASCII letter directly before the number no longer gets it twice). `SKILLS.md` (Authoring) gains the house rule. No protocol change; converges by re-copy of `agent-skills/archive-fact/` and `SKILLS.md` |
+| 4.42.7 | **`memory-lint`'s suites commit no datasource password property (PATCH):** a repository credential scan in the field (2026-12-11, on v4.42.6) reported `agent-skills/memory-lint/scripts/test_memory_lint.py`: a pattern rule for JDBC passwords matched the fixture line that writes a `spring.datasource` password property into a temporary `.properties` file. What the rule took for the password is the f-string placeholder `{secret}` — the dummy value has been built at runtime since 2026-08-14, so the file holds no credential — but the rule matches the committed shape (the key, the assignment and whatever follows), the file ships into every enabled repository, and a field pipeline gates on the finding. Both suites now assemble the key at runtime, as they do the value; the Node line was not reported and is changed with the Python one. A mirrored self-check reads the shipped scripts for a datasource or JDBC password key followed by a value and for a database URL with inline credentials (90 tests per runtime). No linter code changed, so lint output is unchanged. `SKILLS.md` (Authoring) gains the house rule. No protocol change; converges by re-copy of `agent-skills/memory-lint/` and `SKILLS.md` |
 
 
 Each enabled repo records what it is on in **`.agent/version.md`**:
@@ -2948,3 +2949,39 @@ traces the `--root` argument through the ledger file to that call.
 `grep -c "new RegExp" agent-skills/archive-fact/scripts/archive-fact.mjs` prints `1` (the footer locator, whose
 input is escaped); `memory-lint` output is unchanged; the reconcile converges. The scanner's next run in the
 installation is the confirmation that the finding is gone.
+
+## Rung: 4.42.6 → 4.42.7 — `memory-lint`'s suites commit no datasource password property (PATCH)
+
+**What changed:** a repository credential scan in the field (2026-12-11, on v4.42.6) reported
+`agent-skills/memory-lint/scripts/test_memory_lint.py`. A pattern rule for JDBC passwords matched the fixture
+line that writes a `spring.datasource` password property into a temporary `.properties` file.
+
+- **There was no credential.** What the rule took for the password is the f-string placeholder `{secret}`. The
+  dummy value has been built at runtime since 2026-08-14.
+- **The line was still wrong to ship.** The rule matches the committed shape — the key, the assignment and
+  whatever follows — whatever the value is. The file is part of a tool-managed built-in and ships into every
+  enabled repository, and a field pipeline gates on the finding — a waiver clears it one installation at a time.
+- **Both suites now assemble the key at runtime,** as they already did the value. The test writes the same
+  property line and asserts the same result. The Node suite's line was not reported — its value reads `${secret}`
+  in the source — and is changed with the Python one.
+- **A mirrored self-check** reads the shipped scripts for the two shapes the scan reported, here and in a document
+  of a family repository: a datasource or JDBC password key followed by a value, and a database URL with inline
+  credentials.
+- **No linter code changed:** `memory-lint.py` and `memory-lint.mjs` are byte-identical to v4.42.6.
+- **`SKILLS.md` (Authoring)** gains the house rule: never commit a credential-shaped fixture.
+
+**Steps:**
+
+1. **Reconcile** (or hand-walk `MANIFEST.md`): re-copies the memory-lint built-in (the two test suites change; the
+   two linters and `SKILL.md` do not) and `SKILLS.md` — a `verbatim-dir` row and a `verbatim` row. Nothing else
+   changes — no protocol, no memory-file shape, no hook, no CI floor. The skill's description did not change, so
+   adapters need no re-sync, and there is no Semantic step.
+2. **Stamp** `.agent/version.md` → `version: 4.42.7`, `last_upgraded: <today>`, preserving `enabled_with` and
+   `mode`. Use an edit/read-before-write path, never truncate first.
+
+**Verify:** `memory-lint` output is unchanged by the upgrade (no check changed); both suites pass with 90 tests
+(`python3 agent-skills/memory-lint/scripts/test_memory_lint.py`,
+`node --test agent-skills/memory-lint/scripts/test_memory_lint.mjs`);
+`grep -cF "datasource.password" agent-skills/memory-lint/scripts/test_memory_lint.*` prints `0` for both files;
+the reconcile converges. The scanner's rules are not published, so its next run in the installation is the
+confirmation that the finding is gone.
