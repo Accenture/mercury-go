@@ -123,3 +123,5 @@
 - secret-test-fixtures-env — Hardened `memory-lint` test fixtures against repo secret-scanner FPs (no release — faded — 2026-Q4.md
 - vbdi-lifecycle-direction — Build a VBDI lifecycle layer — closed at the closure gate 2026-09-16 (stalled 94 sessions)… — faded — 2026-Q4.md
 - ot-stalled-thread-closure-gate — Stalled open threads → human closure gate — SHIPPED v4.40.0 (MINOR), 2026-09-16. Mercury-c… — faded — 2026-Q4.md
+- secret-waiver-last-resort — The secret-scan waiver file is a last-resort escape hatch, not a default (Eric, 2026-09-17… — faded — 2026-Q4.md
+- governance-pair-opt-in-seed — Opt-in seed for the governance pair — sample `docs/arch-decisions/ADR.md` + `RFC.md` templ… — faded — 2026-Q4.md
