@@ -20,9 +20,10 @@
    Aider, Continue, Cline, …), fold them into the unified format.
 
 **Type:** Developer tooling / meta-framework. **Primary language:** Markdown — there is
-**no build, lint, or test step**; the markdown files *are* the product, and the "runtime"
-is an AI agent reading them. Validation is manual: confirm the protocol files read
-unambiguously and that `examples/` still reflect documented behavior.
+**no build step**; the markdown files *are* the product, and the "runtime" is an AI agent
+reading them. The markdown is validated by hand: confirm the protocol files read
+unambiguously and that `examples/` still reflect documented behavior. The optional helper
+scripts are tested — see *Testing & CI / CD* below.
 
 > **Control flow.** Every agent enters via its bootstrap pointer (`CLAUDE.md`, `GEMINI.md`,
 > `.cursorrules`, …) or the exact one-line root **`AGENTS.md`** shim →
@@ -134,5 +135,21 @@ The core safety philosophy (also pinned as Architectural Invariants in `continui
 
 ## Testing & CI / CD
 
-None — no build/lint/test step. Validation is manual: the protocol files must read
-unambiguously, and `examples/` must reflect documented behavior.
+No build step. The markdown is validated by hand: the protocol files must read unambiguously,
+and `examples/` must reflect documented behavior. The optional helper scripts carry tests,
+and a change to one is not done until they pass:
+
+- **Built-in skills with scripts** (`memory-lint`, `archive-fact`, `refresh-metadata`) ship a
+  Python and a Node runtime kept at output parity, each with a mirrored suite beside it:
+  `python3 agent-skills/<skill>/scripts/test_*.py` and
+  `node --test agent-skills/<skill>/scripts/test_*.mjs`. Change both runtimes together and
+  add the same test to both.
+- **Reconcile twins** (`scripts/`): `python3 scripts/test_reconcile.py`,
+  `node --test scripts/test_reconcile.mjs`, and `--check-manifest` in either runtime.
+- **Shell suites:** `tests/*.sh` — the hook dispatchers, the thread-file merge contract and the
+  CI secret-scan waiver filter. The full run needs bash 4 or later; macOS's bash 3.2 skips the
+  waiver filter's behavioural cases.
+- **CI:** `tests.yml` runs the shell suites on push and pull request (tool repo only, never
+  installed); `agent-memory.yml` is the memory floor (`memory-lint`); `docs.yml` builds the
+  site in strict mode. CI does not run the Python and Node suites — run them locally before a
+  pull request.

@@ -9,8 +9,8 @@
 - **project:** agent-memory
 - **status:** v4.42.6 — official Accenture open source in the Mercury family (graduated 2026-09-10; home `Accenture/mercury-go`, docs `accenture.github.io/mercury-go`); a vendor-neutral, no-code (markdown) shared-AI-memory + AI-enablement tool: backward memory (decay/review/archive), forward VBDI loop, cross-vendor skills layer, declarative enable/upgrade (MANIFEST reconcile), forge-aware ritual triggers (GitHub/GitLab/AzDO), the merge-scale thread layout (`memory/open-threads/`), and the stalled-thread human closure gate (`[thread-stale]` + `REVIEW.md` step 8). Detail: What's Been Built below; per-version history: `UPGRADE.md` + session logs.
 - **last_enabled:** 2026-06-12
-- **last_review:** 2026-10-31 | through 2026-10-31-023756
-- **last_invariant_check:** 2026-08-22 | through 2026-08-22-174808 (all 6 confirmed by Eric — walkthrough with live-tree evidence; no-build-step wording refreshed)
+- **last_review:** 2026-12-11 | through 2026-12-11-190245
+- **last_invariant_check:** 2026-12-11 | through 2026-12-11-190245 (all 6 confirmed by Eric at the review, on the review's read — no walkthrough; thread `reverify-invariants-20261211`)
 - **vision:** `memory/vision.md` (north star; Blueprint gaps in Open Threads below)
 
 ## What's Been Built
@@ -19,7 +19,7 @@
 - `ENABLE.md` — 10-step protocol: detection (Step 2), mode selection (Step 3),
   analysis (4), generate/complete (5), bootstrap install (6), `.gitignore` install
   (7), verify (8), report (9), post-enable actions (10); version-aware Mode B
-- `MIGRATE.md` — per-vendor migration protocols for 11 vendors (reached via Mode C)
+- `MIGRATE.md` — per-vendor migration protocols for 12 vendors (reached via Mode C)
 - `AGENTS.md` — exact one-line universal shim to `memory/PROTOCOL.md`
 - `memory/PROTOCOL.md` — dual-mode operator dispatch + internal session protocol;
   `templates/memory/PROTOCOL.md` is the installed target-only source
@@ -52,7 +52,7 @@
 ## Supported Migration Sources (v2)
 
 Claude Code, Cursor, Cline, Roo Code, Aider, Continue.dev, Codeium/Windsurf,
-GitHub Copilot, GPT/Codex agents, Zed AI, Gemini CLI.
+GitHub Copilot, GPT/Codex agents, Zed AI, Gemini CLI, Kiro.
 
 ## Architectural Invariants
 
@@ -112,7 +112,7 @@ GitHub Copilot, GPT/Codex agents, Zed AI, Gemini CLI.
   **Org-home PR and release creation need the `acn-ericlaw` account** — the Enterprise Managed User
   account is refused for `createPullRequest` and lacks the `workflow` scope for releases (2026-09-10,
   2026-09-16/17): switch, create, switch back.
-  <!-- id: github-origin-mercury-go | created: 2026-09-10 | last_used: 2026-12-09 | uses: 30 | tier: active | supersedes: github-origin-git-ops | origin: 2026-09-10-152543 -->
+  <!-- id: github-origin-mercury-go | created: 2026-09-10 | last_used: 2026-12-11 | uses: 31 | tier: active | supersedes: github-origin-git-ops | origin: 2026-09-10-152543 -->
 - Git hook entrypoints dispatch ordered fragments (ADR-0007) — `.githooks/pre-commit` and
   `.githooks/post-commit` stay minimal and stable; executable `.githooks/<hook>.d/*` fragments run
   in C-locale filename order, all fragments run, and the first non-zero status is returned.
@@ -139,14 +139,6 @@ GitHub Copilot, GPT/Codex agents, Zed AI, Gemini CLI.
   undeclared, so `refresh-metadata` read the human's decision as non-use; memory-lint check 16
   `[undeclared-reference]` now catches a fact edited without a declaration at commit time.
   <!-- id: stalled-thread-closure-gate | created: 2026-09-16 | last_used: 2026-10-04 | uses: 5 | tier: archive-candidate | origin: 2026-09-16-234024 -->
-- **The secret-scan waiver file is a last-resort escape hatch, not a default** (Eric, 2026-09-17, on
-  the mercury-composable team's suggestion; shipped v4.40.1). `.agent/secret-scan-ignore` is no longer
-  seeded or recommended: zero secret leakage is the goal, and even dummy test values are false
-  positives in field security scanners (they key on the `key=<literal>` shape regardless of value) —
-  a fixture that trips the guard is restructured to `${ENV_VAR:placeholder}`. The mechanism stays
-  (the hook and CI floors honor a committed file) for a team that knows the implications, and the
-  hook states them each time it exempts a file.
-  <!-- id: secret-waiver-last-resort | created: 2026-09-17 | last_used: 2026-09-17 | uses: 1 | tier: archive-candidate | origin: 2026-09-17-012400 -->
 - **An id names the thing, never its kind — and an existing id is never renamed** (Eric, 2026-09-18,
   first recorded in mercury-composable; the tool's rule since v4.41.1). Every open thread lives at
   `memory/open-threads/thread-<id>.md`, so an id beginning `ot-`/`thread-`/`bp-` stutters
@@ -213,7 +205,7 @@ GitHub Copilot, GPT/Codex agents, Zed AI, Gemini CLI.
   (ancestry — or tree equality with the squash commit where the repo squash-merges, as mercury-composable does).
   Used at every rollout since: v4.41.2, v4.42.0, v4.42.1. Source logs: 2026-09-18-230858 (incident + rule),
   2026-09-18-215724 (`--forge github`), 2026-10-04-164714 (squash cleanup).
-  <!-- id: family-upgrade-worktree-path | created: 2026-10-04 | last_used: 2026-12-09 | uses: 6 | tier: active | origin: 2026-10-04-165030 -->
+  <!-- id: family-upgrade-worktree-path | created: 2026-10-04 | last_used: 2026-12-11 | uses: 7 | tier: active | origin: 2026-10-04-165030 -->
 - **Once its fact has faded, the ADR is the authoritative source; the ledger is scanned before an
   architectural change (ADR-0010)** (maintainer's ruling, 2026-12-09, on a contributor's report — issue #25;
   RFC-0007 option a; shipped v4.42.5). A Key Decision that an ADR formalizes is not exempt from decay: it fades
