@@ -154,6 +154,7 @@ dev-numbered 4.22–4.25 — into a single MINOR over the released 4.21.0.)*
 | 4.42.3 | **The step-6 commit check, measured in the field (PATCH):** mercury-composable / mercury report (2026-10-04, on v4.42.2). In mercury-composable the check caught `conv-template-version-sweep` (`templates/*`, 1.1% of commits) but missed `snyk-retired-manifest-placeholders`: its retired modules' paths were touched by 15% of all commits and 1 of the window's 112 — the v4.12.20 release sweep that applied the rule undeclared — so the all-history 5% cut left them out. Three fixes, all verified on both repos' histories: a hub is a path busy over all history **and** in the window (more than 5% of each, at least two window commits — a path the window touched once is never a hub); the window starts at the full timestamp of the log before it (a bare `--since` date is completed with the current time of day: 6 vs 11 commits here, 108 vs 112 there); a commit without a log maps to the log carried by the next log-carrying commit in history, never the next log by file name. Schema: a fact that governs files names them in backticks. On the tool repo's RFC-0006 corpus the new cut keeps 2 of 2 true sessions and adds 6 flags across 5 of 8 correct archivals (all release records the decision test dismisses). No protocol change; converges by re-copy of `REVIEW.md` and `.agent/schema.md` |
 | 4.42.4 | **The CI floor's checkout action leaves the retired Node 20 runtime (PATCH):** found in the Mercury family (2026-11-23, on v4.42.3). GitHub's runners have retired the Node 20 runtime for JavaScript actions: a Node 20 action is run on Node 24 and the job carries a deprecation warning. The GitHub floor checked the repository out with `actions/checkout@v4`, which declares Node 20, so every enabled GitHub repository showed the warning on every push and pull request. A workflow does not choose an action's runtime — the action declares it in its own `action.yml`, and `node24` is the newest GitHub offers — so the floor moves to `actions/checkout@v7`. The releases in between change nothing the floor does: v5 is the move to Node 24, v6 keeps the persisted credentials in a file of their own, v7 refuses a fork's pull request under `pull_request_target` and `workflow_run`; the floor runs on `push` and `pull_request`, fetches full history and never pushes. The GitLab and Azure DevOps floors use no GitHub action and are unchanged. A self-hosted runner needs Actions Runner 2.327.1 or later. No protocol change; converges by re-copy of `.github/workflows/agent-memory.yml` |
 | 4.42.5 | **Once its fact has faded, the ADR is the authoritative source — the ledger is scanned before an architectural change (PATCH):** a contributor's report (issue #25, 2026-12-08, on v4.42.4): a settled Key Decision is rarely referenced again, so the review archives it together with its `(ADR-NNNN)` tag, and afterwards nothing an agent reads at session start points to the ledger — it can propose a change that conflicts with an accepted ADR without having read it. The tool's own text made the gap wider than reported: the tag was documented as a pointer for humans and not a cue to open the ledger, the `DECAY.md` §10 write-time check scanned live facts only, and supersession was keyed on a tagged fact that no longer existed. The maintainer's ruling: a fact realized by an ADR can fade, and the ADR becomes the authoritative source — that is the purpose of an ADR (RFC-0007 option a → ADR-0010). So the fade stays, and the protocol (*Work from intent*) has the agent scan the ledger and the register's open proposals before proposing an architectural change — a new or changed Key Decision or Architectural Invariant, the design of a feature that may change the architecture, or anything else that would warrant an ADR; routine work such as a bug fix is not a trigger. A change that conflicts with an accepted ADR proposes a superseding one. A fact that fades this way keeps its `(ADR-NNNN)` number: `archive-fact` reads the ledger's `formalizes:` links and guarantees the number in the archive index line. `DECAY.md` §10 and §12, `REVIEW.md` steps 4 and 10 (an `ADR handover` line in the summary), `.agent/schema.md` and the ledger skeleton follow. No memory-lint check and no memory-file shape changed. Protocol text changed → semantic row |
+| 4.42.6 | **`archive-fact` builds no pattern from ledger text (PATCH):** a field static-analysis scan (Snyk Code, CWE-400; 2026-12-11, on v4.42.5) reported a Regular Expression Denial of Service path in `archive-fact.mjs`: `with_adr`, added in v4.42.5, put the ADR number read from the ledger into `new RegExp(…)`, and the scanner traces the `--root` argument through the ledger file to that call. The value could not carry a pattern — the ledger read keeps digits only, so the text is always `ADR-` and a number, and the expression built from it has no repetition — but the line's safety rested on a filter in another function, the Node port had dropped the escape its Python original applied, and a field pipeline gates on the finding. Both runtimes now find the note's ADR numbers with a fixed pattern and compare them with the ledger's number as text; nothing read from a file is compiled. Output is unchanged, except that Python now uses ASCII word boundaries as Node does (a note with a non-ASCII letter directly before the number no longer gets it twice). `SKILLS.md` (Authoring) gains the house rule. No protocol change; converges by re-copy of `agent-skills/archive-fact/` and `SKILLS.md` |
 
 
 Each enabled repo records what it is on in **`.agent/version.md`**:
@@ -2914,3 +2915,36 @@ No `memory-lint` check and no memory-file shape changed.
 **Verify:** `memory-lint` output is unchanged by the upgrade (no check changed); the reconcile converges;
 `archive-fact --id <a fact an ADR formalizes> --dry-run` shows `(ADR-NNNN)` in the line and an `ADR handover`
 list; the next review that archives such a fact records an `ADR handover` line in its `## Memory Review` block.
+
+## Rung: 4.42.5 → 4.42.6 — `archive-fact` builds no pattern from ledger text (PATCH)
+
+**What changed:** a static-analysis scan in the field (Snyk Code, CWE-400; 2026-12-11, on v4.42.5) reported a
+Regular Expression Denial of Service path in `agent-skills/archive-fact/scripts/archive-fact.mjs`. `with_adr`,
+added in v4.42.5, put the ADR number read from `docs/arch-decisions/ADR.md` into `new RegExp(…)`, and the scanner
+traces the `--root` argument through the ledger file to that call.
+
+- **The value could not carry a pattern.** The ledger read keeps digits only (`adr-(\d+)`), so the text is
+  always `ADR-` and a number, and the expression built from it has no repetition to backtrack over. The script is
+  a local command over the repository's own files.
+- **The line was still wrong to ship.** Its safety rested on a filter in another function, the Node port had
+  dropped the escape its Python original applied, and a field pipeline gates on the finding — a waiver clears it
+  one installation at a time.
+- **Both runtimes now compare, they do not compile.** The ADR numbers a note already names are found with a
+  fixed pattern (`\bADR-\d+\b`) and compared with the ledger's number as text.
+- **One output difference, towards parity:** Python now uses ASCII word boundaries, as Node always did. A note
+  with a non-ASCII letter directly before the number no longer gets the number a second time under Python.
+- **`SKILLS.md` (Authoring)** gains the house rule: never build a regular expression from text a script reads.
+
+**Steps:**
+
+1. **Reconcile** (or hand-walk `MANIFEST.md`): re-copies the archive-fact built-in (both runtimes and their
+   tests) and `SKILLS.md` — a `verbatim-dir` row and a `verbatim` row. Nothing else changes — no protocol, no
+   memory-file shape, no hook, no CI floor. The skill's description did not change, so adapters need no re-sync,
+   and there is no Semantic step.
+2. **Stamp** `.agent/version.md` → `version: 4.42.6`, `last_upgraded: <today>`, preserving `enabled_with` and
+   `mode`. Use an edit/read-before-write path, never truncate first.
+
+**Verify:** `archive-fact --id <a fact an ADR formalizes> --dry-run` prints the same line as before the upgrade;
+`grep -c "new RegExp" agent-skills/archive-fact/scripts/archive-fact.mjs` prints `1` (the footer locator, whose
+input is escaped); `memory-lint` output is unchanged; the reconcile converges. The scanner's next run in the
+installation is the confirmation that the finding is gone.

@@ -6,4 +6,4 @@
   Blueprint once a Vision is confirmed — not greenfield-specific. Lesson: the work ran through Mode A, so this thread
   looked idle while its subject was live. → serves: vision-agent-memory
   raised in 2026-06-15-000531; closed in 2026-10-31-023756
-  <!-- id: bp-greenfield | created: 2026-06-15 | last_used: 2026-10-31 | uses: 3 | tier: active | origin: 2026-06-15-000531 -->
+  <!-- id: bp-greenfield | created: 2026-06-15 | last_used: 2026-10-31 | uses: 3 | tier: archive-candidate | origin: 2026-06-15-000531 -->

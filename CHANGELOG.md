@@ -19,6 +19,53 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 > `accenture.github.io/mercury-go`). This is a status change, not a release: `VERSION` stays
 > **4.39.2**, there is no upgrade rung, and enabled repositories need no action.
 
+## Version 4.42.6, 12/11/2026
+
+> **`archive-fact` builds no pattern from ledger text (PATCH).** A static-analysis scan in the field (Snyk Code,
+> CWE-400) reported a Regular Expression Denial of Service path in `archive-fact.mjs`. `with_adr`, added in
+> v4.42.5, put the ADR number read from `docs/arch-decisions/ADR.md` into `new RegExp(…)`, and the scanner traces
+> the `--root` argument through the ledger file to that call. The value could not carry a pattern: the ledger
+> read keeps digits only, so the text is always `ADR-` and a number, and the expression built from it has no
+> repetition to backtrack over. The script is also a local command over the repository's own files. But the
+> line's safety rested on a filter in another function, the Node port had dropped the escape its Python original
+> applied, and a field pipeline gates on the finding, which a waiver clears one installation at a time. So the
+> fix is at the source.
+
+### Changed
+
+- **`archive-fact` (both runtimes): `with_adr` compares, it does not compile.** The ADR numbers a note already
+  names are found with a fixed pattern (`\bADR-\d+\b`) and compared with the ledger's number as text. Nothing
+  read from a file is built into a regular expression. Output is unchanged, with one exception that brings the
+  runtimes together: Python now uses ASCII word boundaries, as Node always did, so a note with a non-ASCII
+  letter directly before the number (`決定ADR-0003`) no longer gets the number a second time under Python.
+- **`SKILLS.md` (Authoring):** a house rule beside the scanner rule of v4.38.1 — never build a regular expression
+  from text a script reads; match with a fixed pattern and compare as text, or escape the value where the
+  pattern must contain it.
+- **Lockstep:** `UPGRADE.md` row + `4.42.5 → 4.42.6` rung, README table; `VERSION` → 4.42.6. No protocol text
+  change → no Semantic steps row. `agent-skills/archive-fact/` is a `verbatim-dir` row and `SKILLS.md` a
+  `verbatim` row, so `MANIFEST.md` is unchanged.
+
+### Added
+
+- **One mirrored test, `ADR number is compared as text`** (suites: 15 Python, 14 Node): a number already named
+  is not doubled; a longer or shorter number is another ADR; a number inside a longer word is not a match; and
+  text that would be a broken or a backtracking pattern (`ADR-1(`, `(a+)+$`) is handled as text. `with_adr` is
+  exported from the Node script for it.
+
+### Verified
+
+- Against the v4.42.5 script the new Node test fails with `Invalid regular expression … Unterminated group` —
+  data compiled as a pattern — and passes after the change. The Python test fails on v4.42.5 only at the
+  non-ASCII boundary case.
+- `--dry-run` output is byte-identical across the old and new script and across both runtimes for every live
+  fact an ADR formalizes in three family ledgers: 9 here, 5 in mercury-composable, 2 in mercury.
+- The other dynamic patterns in shipped scripts were read: each takes a constant key or an escaped value, and
+  none is changed.
+- **Not re-scanned here:** the scanner was not run for this release. The field's next scan is the confirmation.
+
+Targets: reconcile re-copies `agent-skills/archive-fact/` and `SKILLS.md`. The skill's description did not change,
+so adapters need no re-sync. `memory-lint` output is unchanged.
+
 ## Version 4.42.5, 12/9/2026
 
 > **Once its fact has faded, the ADR is the authoritative source — the ledger is scanned before an
