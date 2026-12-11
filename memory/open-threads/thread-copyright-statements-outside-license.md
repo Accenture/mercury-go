@@ -5,4 +5,4 @@
   carries the footer on every themed page. Committed with this record. Lesson: a copyright line names Accenture
   Technology, the technology arm; Accenture is the organization and stays in every other mention.
   - origin: 2026-12-01-014644
-  <!-- id: copyright-statements-outside-license | created: 2026-12-01 | last_used: 2026-12-01 | uses: 2 | tier: active | origin: 2026-12-01-014644 -->
+  <!-- id: copyright-statements-outside-license | created: 2026-12-01 | last_used: 2026-12-01 | uses: 2 | tier: archive-candidate | origin: 2026-12-01-014644 -->
