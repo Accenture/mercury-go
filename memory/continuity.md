@@ -7,7 +7,7 @@
 ## Project State
 
 - **project:** agent-memory
-- **status:** v4.42.6 — official Accenture open source in the Mercury family (graduated 2026-09-10; home `Accenture/mercury-go`, docs `accenture.github.io/mercury-go`); a vendor-neutral, no-code (markdown) shared-AI-memory + AI-enablement tool: backward memory (decay/review/archive), forward VBDI loop, cross-vendor skills layer, declarative enable/upgrade (MANIFEST reconcile), forge-aware ritual triggers (GitHub/GitLab/AzDO), the merge-scale thread layout (`memory/open-threads/`), and the stalled-thread human closure gate (`[thread-stale]` + `REVIEW.md` step 8). Detail: What's Been Built below; per-version history: `UPGRADE.md` + session logs.
+- **status:** v4.42.7 — official Accenture open source in the Mercury family (graduated 2026-09-10; home `Accenture/mercury-go`, docs `accenture.github.io/mercury-go`); a vendor-neutral, no-code (markdown) shared-AI-memory + AI-enablement tool: backward memory (decay/review/archive), forward VBDI loop, cross-vendor skills layer, declarative enable/upgrade (MANIFEST reconcile), forge-aware ritual triggers (GitHub/GitLab/AzDO), the merge-scale thread layout (`memory/open-threads/`), and the stalled-thread human closure gate (`[thread-stale]` + `REVIEW.md` step 8). Detail: What's Been Built below; per-version history: `UPGRADE.md` + session logs.
 - **last_enabled:** 2026-06-12
 - **last_review:** 2026-12-11 | through 2026-12-11-190245
 - **last_invariant_check:** 2026-12-11 | through 2026-12-11-190245 (all 6 confirmed by Eric at the review, on the review's read — no walkthrough; thread `reverify-invariants-20261211`)
@@ -112,7 +112,7 @@ GitHub Copilot, GPT/Codex agents, Zed AI, Gemini CLI, Kiro.
   **Org-home PR and release creation need the `acn-ericlaw` account** — the Enterprise Managed User
   account is refused for `createPullRequest` and lacks the `workflow` scope for releases (2026-09-10,
   2026-09-16/17): switch, create, switch back.
-  <!-- id: github-origin-mercury-go | created: 2026-09-10 | last_used: 2026-12-11 | uses: 31 | tier: active | supersedes: github-origin-git-ops | origin: 2026-09-10-152543 -->
+  <!-- id: github-origin-mercury-go | created: 2026-09-10 | last_used: 2026-12-11 | uses: 32 | tier: active | supersedes: github-origin-git-ops | origin: 2026-09-10-152543 -->
 - Git hook entrypoints dispatch ordered fragments (ADR-0007) — `.githooks/pre-commit` and
   `.githooks/post-commit` stay minimal and stable; executable `.githooks/<hook>.d/*` fragments run
   in C-locale filename order, all fragments run, and the first non-zero status is returned.
@@ -205,7 +205,7 @@ GitHub Copilot, GPT/Codex agents, Zed AI, Gemini CLI, Kiro.
   (ancestry — or tree equality with the squash commit where the repo squash-merges, as mercury-composable does).
   Used at every rollout since: v4.41.2, v4.42.0, v4.42.1. Source logs: 2026-09-18-230858 (incident + rule),
   2026-09-18-215724 (`--forge github`), 2026-10-04-164714 (squash cleanup).
-  <!-- id: family-upgrade-worktree-path | created: 2026-10-04 | last_used: 2026-12-11 | uses: 7 | tier: active | origin: 2026-10-04-165030 -->
+  <!-- id: family-upgrade-worktree-path | created: 2026-10-04 | last_used: 2026-12-11 | uses: 8 | tier: active | origin: 2026-10-04-165030 -->
 - **Once its fact has faded, the ADR is the authoritative source; the ledger is scanned before an
   architectural change (ADR-0010)** (maintainer's ruling, 2026-12-09, on a contributor's report — issue #25;
   RFC-0007 option a; shipped v4.42.5). A Key Decision that an ADR formalizes is not exempt from decay: it fades

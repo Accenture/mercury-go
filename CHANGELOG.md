@@ -19,6 +19,43 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 > `accenture.github.io/mercury-go`). This is a status change, not a release: `VERSION` stays
 > **4.39.2**, there is no upgrade rung, and enabled repositories need no action.
 
+## Version 4.42.7, 12/11/2026
+
+> **`memory-lint`'s suites commit no datasource password property (PATCH).** A repository credential scan in the
+> field reported `agent-skills/memory-lint/scripts/test_memory_lint.py`: a pattern rule for JDBC passwords matched
+> the fixture line that writes a `spring.datasource` password property into a temporary `.properties` file. What
+> the rule took for the password is the f-string placeholder `{secret}`. The dummy value has been built at runtime
+> since 2026-08-14, so the file holds no credential and never did. But the rule matches the committed shape — the
+> key, the assignment and whatever follows — and the file ships into every enabled repository as part of a
+> tool-managed built-in. A field pipeline gates on the finding, which a waiver clears one installation at a time.
+> So the fix is at the source, as in v4.38.1 and v4.42.6.
+
+### Changed
+
+- **`memory-lint` suites (both runtimes): the fixture's key is assembled at runtime.** The test
+  `scan_secret_files is credential-class only` builds the datasource password key from its parts, as it already
+  built the value. It writes the same property line to the same temporary file and asserts the same result. The
+  Node suite's line was not reported — its value reads `${secret}` in the source — and is changed with the Python
+  one, so the runtimes stay mirrored and neither depends on how a scanner reads a template placeholder. No linter
+  code changed: `memory-lint.py` and `memory-lint.mjs` are byte-identical to v4.42.6, and so is lint output.
+- **`SKILLS.md` (Authoring):** a third house rule beside the two scanner rules — a test fixture that needs a
+  password property or a connection URL with inline credentials assembles the key or the URL at runtime, because
+  a credential scanner reports the committed shape whatever the value is.
+
+### Added
+
+- **Mirrored self-check (90 tests per runtime):** `shipped scripts: no database-credential literal` reads every
+  shipped `.py`/`.mjs` in the skill's script directory for the two shapes the scan reported, here and in a
+  document of a family repository: a datasource or JDBC password key followed by a value, and a database URL
+  with inline credentials. The URL shape is matched over the whole text, because the reported rule reads on from
+  the scheme to the first colon across lines. Neither pattern contains the shape it finds. Checked red first
+  against the v4.42.6 suites, where it names the two fixture lines (Python 755, Node 869).
+- **Lockstep:** `UPGRADE.md` row + `4.42.6 → 4.42.7` rung, README table; `VERSION` → 4.42.7. No protocol text
+  change → no Semantic steps row. `agent-skills/memory-lint/` is a `verbatim-dir` row and `SKILLS.md` a
+  `verbatim` row, so `MANIFEST.md` is unchanged.
+- **Not re-scanned here:** the scanner's rules are not published, so the shapes above are rebuilt from the
+  report. The scanner's next run in an installation is the confirmation.
+
 ## Version 4.42.6, 12/11/2026
 
 > **`archive-fact` builds no pattern from ledger text (PATCH).** A static-analysis scan in the field (Snyk Code,
