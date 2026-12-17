@@ -2309,7 +2309,10 @@ text, as the 4.16.0 relocation of the ledger did); keep <code>archive-fact</code
 superseded fact is usually archived after its ADR has moved, and its index line would lose the number
 ADR-0010 guarantees). <strong>Trade-offs:</strong> two files to keep in step, and a supersession is a larger change than a
 status edit; a link between an archived entry and the ledger crosses two files and is repaired when the
-entry moves, in both directions; a deprecated entry leaves no line in the ledger, only a gap in the numbering; the archive is outside the scan, so a proposal that repeats a dropped approach is caught
+entry moves, in both directions; a repository whose own build packages the ledger or checks its links must
+carry the archive there before an entry can move, which is a change to its own files that an upgrade does not
+make (found at the family rollout: the upgrade leaves such a ledger alone and opens a thread); a deprecated
+entry leaves no line in the ledger, only a gap in the numbering; the archive is outside the scan, so a proposal that repeats a dropped approach is caught
 only when someone opens the archive; on upgrade the agent judges which entries are no longer in force — an
 <code>Accepted</code> entry that a later ADR only amends stays, and so does a <code>Proposed</code> one; and an adopted ledger is an
 <code>optional</code> row that an upgrade never re-copies, so its own lifecycle sentence is changed by hand. The

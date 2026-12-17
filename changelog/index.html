@@ -9595,8 +9595,14 @@ force, and a sibling archive keeps the history.</p>
   template, arbitrate a customized one. And, only where <code>docs/arch-decisions/ADR.md</code> exists: adopt the archive
   and move the entries no longer in force into it, whole. The one edit to a moved entry is the repair of a
   same-file link that now crosses the two files; the ledger's links to a moved entry are repaired the same
-  way. An <code>Accepted</code> entry that a later ADR only amends stays, and so does a <code>Proposed</code> one. The ledger is an <code>optional</code> row and is never re-copied, so its own
-  lifecycle sentence is changed by hand. A repository without the pair has nothing to do.</li>
+  way. An <code>Accepted</code> entry that a later ADR only amends stays, and so does a <code>Proposed</code> one. The ledger is an
+  <code>optional</code> row and is never re-copied, so its own lifecycle sentence is changed by hand. A repository without
+  the pair has nothing to do.</li>
+<li><strong>Where the repository's own build reads the ledger</strong> (added after the family rollout, 2026-12-17). If a
+  build include set, a snapshot or a link check would fail on a link from the ledger to an unpackaged archive,
+  the upgrade leaves the ledger as it is and opens a thread. Adding the archive to that packaging is a change
+  to the repository's own files, which an upgrade does not make. Both family repositories that keep a ledger
+  are in this position.</li>
 <li><strong>Not changed:</strong> no <code>memory-lint</code> check, no memory-file shape, no hook, no CI floor. The <code>RFC.md</code> register is
   as it was — a promoted or withdrawn proposal stays there.</li>
 </ul>
