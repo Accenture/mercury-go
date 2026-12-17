@@ -4,4 +4,4 @@
   re-affirmed `ot-rerun-industry-assessment`, whose trigger has been met. Each record carries its own outcome.
   Lesson: threads filed in one batch stall in one batch; nothing had shipped elsewhere for any of the nine.
   raised and closed in 2026-12-11-190245
-  <!-- id: close-stalled-threads-20261211 | created: 2026-12-11 | last_used: 2026-12-11 | uses: 1 | tier: working | origin: 2026-12-11-190245 -->
+  <!-- id: close-stalled-threads-20261211 | created: 2026-12-11 | last_used: 2026-12-11 | uses: 1 | tier: active | origin: 2026-12-11-190245 -->
