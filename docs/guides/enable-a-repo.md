@@ -61,6 +61,7 @@ seconds of mechanics plus a few minutes of real analysis.
 | `.agent/version.md` | version stamp (gates upgrades) |
 | `legacy/` | preserved originals (migration only) |
 | `docs/arch-decisions/ADR.md` + `RFC.md` | the governance pair — an ADR ledger and its proposal register — **only if you adopt it** (offered once at enable; `optional` policy, v4.42.0) |
+| `docs/arch-decisions/ARCHIVE.md` | the ledger's archive, adopted with the pair: `ADR.md` lists only the decisions in force, and a superseded or deprecated ADR moves here (v4.43.0) |
 
 ## After enabling
 

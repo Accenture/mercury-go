@@ -72,7 +72,7 @@ function plan(t, forge = null) {
 
 test("optional rows declared", () => {
   const opt = MANIFEST.rows.filter((r) => r.policy === "optional").map((r) => r.target).sort();
-  assert.deepEqual(opt, ["docs/arch-decisions/ADR.md", "docs/arch-decisions/RFC.md"]);
+  assert.deepEqual(opt, ["docs/arch-decisions/ADR.md", "docs/arch-decisions/ARCHIVE.md", "docs/arch-decisions/RFC.md"]);
   assert.ok(POLICIES.has("optional"));
   assert.ok(adoptMatches(["docs/arch-decisions/"], "docs/arch-decisions/RFC.md"));
   assert.ok(!adoptMatches(["docs/arch-decisions"], "docs/arch-decisions/RFC.md"));
@@ -83,8 +83,9 @@ test("optional absent is listed, not pending", () => {
   const [mech, agent, , notes] = plan(t);
   const touched = [...mech.map(([, r]) => r.target), ...agent.map(([, p]) => p)];
   assert.ok(!touched.includes("docs/arch-decisions/ADR.md") && !touched.includes("docs/arch-decisions/RFC.md"));
+  assert.ok(!touched.includes("docs/arch-decisions/ARCHIVE.md"));
   assert.deepEqual(notes.filter(([v]) => v === "optional").map(([, p]) => p).sort(),
-    ["docs/arch-decisions/ADR.md", "docs/arch-decisions/RFC.md"]);
+    ["docs/arch-decisions/ADR.md", "docs/arch-decisions/ARCHIVE.md", "docs/arch-decisions/RFC.md"]);
   applyMechanical(TOOL_ROOT, t, mech);
   assert.ok(!fs.existsSync(path.join(t, "docs", "arch-decisions"))); // never imposed
   const [mech2] = plan(t);
@@ -95,9 +96,9 @@ test("adopt installs the pair, then never touches it", () => {
   const t = makeTarget(tmpdir(), "https://github.com/acme/demo.git");
   const [mech] = buildPlan(TOOL_ROOT, t, MANIFEST, "github", null, CURRENT, ["docs/arch-decisions/"]);
   assert.deepEqual(mech.filter(([v]) => v === "adopt").map(([, r]) => r.target).sort(),
-    ["docs/arch-decisions/ADR.md", "docs/arch-decisions/RFC.md"]);
+    ["docs/arch-decisions/ADR.md", "docs/arch-decisions/ARCHIVE.md", "docs/arch-decisions/RFC.md"]); // the ledger's archive comes with the pair
   applyMechanical(TOOL_ROOT, t, mech);
-  for (const name of ["ADR.md", "RFC.md"]) {
+  for (const name of ["ADR.md", "ARCHIVE.md", "RFC.md"]) {
     assert.ok(fs.readFileSync(path.join(TOOL_ROOT, "templates", "docs", "arch-decisions", name)).equals(
       fs.readFileSync(path.join(t, "docs", "arch-decisions", name))));
   }
@@ -107,6 +108,27 @@ test("adopt installs the pair, then never touches it", () => {
   assert.deepEqual(mech2.filter(([, r]) => r.policy === "optional"), []);
   assert.ok(notes2.some(([v, p]) => v === "ok" && p === "docs/arch-decisions/ADR.md"));
   assert.ok(fs.readFileSync(path.join(t, "docs", "arch-decisions", "ADR.md"), "utf-8").includes(marker));
+});
+
+test("the archive is adopted beside an existing ledger", () => {
+  // v4.43.0: a repository that adopted the pair before the archive existed. The archive is one
+  // more optional row: listed, never pending, and adopted alone without touching the ledger.
+  const t = makeTarget(tmpdir(), "https://github.com/acme/demo.git");
+  const [mech] = buildPlan(TOOL_ROOT, t, MANIFEST, "github", null, CURRENT,
+    ["docs/arch-decisions/ADR.md", "docs/arch-decisions/RFC.md"]);
+  applyMechanical(TOOL_ROOT, t, mech);
+  const ledger = path.join(t, "docs", "arch-decisions", "ADR.md");
+  const marker = "\n## ADR-0001 — Our first decision\n**Status:** Superseded by ADR-0002\n";
+  fs.appendFileSync(ledger, marker);
+  const [mech1, , , notes1] = plan(t);
+  assert.deepEqual(mech1.filter(([, r]) => r.policy === "optional"), []);
+  assert.deepEqual(notes1.filter(([v]) => v === "optional").map(([, p]) => p), ["docs/arch-decisions/ARCHIVE.md"]);
+  const [mech2] = buildPlan(TOOL_ROOT, t, MANIFEST, "github", null, CURRENT, ["docs/arch-decisions/ARCHIVE.md"]);
+  assert.deepEqual(mech2.filter(([v]) => v === "adopt").map(([, r]) => r.target), ["docs/arch-decisions/ARCHIVE.md"]);
+  applyMechanical(TOOL_ROOT, t, mech2);
+  assert.ok(fs.readFileSync(path.join(TOOL_ROOT, "templates", "docs", "arch-decisions", "ARCHIVE.md")).equals(
+    fs.readFileSync(path.join(t, "docs", "arch-decisions", "ARCHIVE.md"))));
+  assert.ok(fs.readFileSync(ledger, "utf-8").includes(marker)); // the ledger is the team's own: the move is a Semantic step
 });
 
 test("adopt a single row; unknown path refused via the CLI", () => {

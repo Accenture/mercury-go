@@ -99,7 +99,8 @@ class ReconcileTests(unittest.TestCase):
     def test_optional_rows_declared(self):
         opt = [r for r in self.manifest["rows"] if r["policy"] == "optional"]
         self.assertEqual({r["target"] for r in opt},
-                         {"docs/arch-decisions/ADR.md", "docs/arch-decisions/RFC.md"})
+                         {"docs/arch-decisions/ADR.md", "docs/arch-decisions/ARCHIVE.md",
+                          "docs/arch-decisions/RFC.md"})
         self.assertIn("optional", rec.POLICIES)
 
     def test_optional_absent_is_listed_not_pending(self):
@@ -107,9 +108,11 @@ class ReconcileTests(unittest.TestCase):
         mech, agent, _s, notes = self.plan(t)
         touched = [r["target"] for _v, r, _f, _d in mech] + [p for _v, p, _d in agent]
         self.assertNotIn("docs/arch-decisions/ADR.md", touched)
+        self.assertNotIn("docs/arch-decisions/ARCHIVE.md", touched)
         self.assertNotIn("docs/arch-decisions/RFC.md", touched)
         listed = {p for v, p, _d in notes if v == "optional"}
-        self.assertEqual(listed, {"docs/arch-decisions/ADR.md", "docs/arch-decisions/RFC.md"})
+        self.assertEqual(listed, {"docs/arch-decisions/ADR.md", "docs/arch-decisions/ARCHIVE.md",
+                                  "docs/arch-decisions/RFC.md"})
         rec.apply_mechanical(TOOL_ROOT, t, mech)
         self.assertFalse(os.path.exists(os.path.join(t, "docs", "arch-decisions")))  # never imposed
         mech2, _a, _s2, _n = self.plan(t)
@@ -120,9 +123,10 @@ class ReconcileTests(unittest.TestCase):
         mech, _a, _s, _n = rec.build_plan(TOOL_ROOT, t, self.manifest, "github", None, self.current,
                                           adopt=["docs/arch-decisions/"])
         adopted = {r["target"] for v, r, _f, _d in mech if v == "adopt"}
-        self.assertEqual(adopted, {"docs/arch-decisions/ADR.md", "docs/arch-decisions/RFC.md"})
+        self.assertEqual(adopted, {"docs/arch-decisions/ADR.md", "docs/arch-decisions/ARCHIVE.md",
+                                   "docs/arch-decisions/RFC.md"})  # the ledger's archive comes with the pair
         rec.apply_mechanical(TOOL_ROOT, t, mech)
-        for name in ("ADR.md", "RFC.md"):
+        for name in ("ADR.md", "ARCHIVE.md", "RFC.md"):
             with open(os.path.join(TOOL_ROOT, "templates", "docs", "arch-decisions", name), "rb") as a, \
                  open(os.path.join(t, "docs", "arch-decisions", name), "rb") as b:
                 self.assertEqual(a.read(), b.read())
@@ -135,6 +139,31 @@ class ReconcileTests(unittest.TestCase):
         self.assertIn(("ok", "docs/arch-decisions/ADR.md"), [(v, p) for v, p, _d in notes2])
         with open(os.path.join(t, "docs", "arch-decisions", "ADR.md"), encoding="utf-8") as f:
             self.assertIn(marker, f.read())
+
+    def test_archive_is_adopted_beside_an_existing_ledger(self):
+        # v4.43.0: a repository that adopted the pair before the archive existed. The archive is one
+        # more optional row: listed, never pending, and adopted alone without touching the ledger.
+        t = make_target(self.tmp, "https://github.com/acme/demo.git")
+        mech, _a, _s, _n = rec.build_plan(TOOL_ROOT, t, self.manifest, "github", None, self.current,
+                                          adopt=["docs/arch-decisions/ADR.md", "docs/arch-decisions/RFC.md"])
+        rec.apply_mechanical(TOOL_ROOT, t, mech)
+        ledger = os.path.join(t, "docs", "arch-decisions", "ADR.md")
+        marker = "\n## ADR-0001 — Our first decision\n**Status:** Superseded by ADR-0002\n"
+        with open(ledger, "a", encoding="utf-8") as f:
+            f.write(marker)
+        mech1, _a1, _s1, notes1 = self.plan(t)
+        self.assertEqual([r["target"] for _v, r, _f, _d in mech1 if r["policy"] == "optional"], [])
+        self.assertEqual({p for v, p, _d in notes1 if v == "optional"}, {"docs/arch-decisions/ARCHIVE.md"})
+        mech2, _a2, _s2, _n2 = rec.build_plan(TOOL_ROOT, t, self.manifest, "github", None, self.current,
+                                              adopt=["docs/arch-decisions/ARCHIVE.md"])
+        self.assertEqual({r["target"] for v, r, _f, _d in mech2 if v == "adopt"},
+                         {"docs/arch-decisions/ARCHIVE.md"})
+        rec.apply_mechanical(TOOL_ROOT, t, mech2)
+        with open(os.path.join(TOOL_ROOT, "templates", "docs", "arch-decisions", "ARCHIVE.md"), "rb") as a, \
+             open(os.path.join(t, "docs", "arch-decisions", "ARCHIVE.md"), "rb") as b:
+            self.assertEqual(a.read(), b.read())
+        with open(ledger, encoding="utf-8") as f:
+            self.assertIn(marker, f.read())  # the ledger is the team's own: the move is a Semantic step
 
     def test_adopt_single_row_and_unknown_path(self):
         t = make_target(self.tmp, "https://github.com/acme/demo.git")
