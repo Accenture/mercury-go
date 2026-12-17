@@ -123,7 +123,7 @@ GitHub Copilot, GPT/Codex agents, Zed AI, Gemini CLI, Kiro.
   decays by the ordinary rule again. (It was pinned `core` on 2026-09-18, after that day's review archived it
   as faded, to keep the live *what* in the per-session read path.) What prompts an agent to read the ledger
   once a fact has faded is the protocol's *Work from intent* rule (`adr-authoritative-after-fade`, ADR-0010).
-  <!-- id: git-hook-fragment-dispatch | created: 2026-08-20 | last_used: 2026-12-09 | uses: 10 | tier: active | origin: 2026-08-20-210047 -->
+  <!-- id: git-hook-fragment-dispatch | created: 2026-08-20 | last_used: 2026-12-09 | uses: 10 | tier: archive-candidate | origin: 2026-08-20-210047 -->
 - **A long-stalled open thread is a signal for closure, rectified through a human gate — never
   auto-closed** (Eric, 2026-09-16; shipped v4.40.0). Unreferenced for more than
   `thread_stale_window` sessions (default 40), an unchecked thread is *stalled*: `memory-lint`

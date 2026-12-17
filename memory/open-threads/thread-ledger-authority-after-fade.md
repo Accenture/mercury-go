@@ -9,4 +9,4 @@
   → proposal: RFC-0007 in `docs/arch-decisions/RFC.md` (Promoted → ADR-0010)
   → serves: vision-agent-memory (near-zero drift: a change never conflicts silently with an accepted decision)
   raised in 2026-12-09-180839; closed in 2026-12-09-182445
-  <!-- id: ledger-authority-after-fade | created: 2026-12-09 | last_used: 2026-12-09 | uses: 2 | tier: active | origin: 2026-12-09-180839 -->
+  <!-- id: ledger-authority-after-fade | created: 2026-12-09 | last_used: 2026-12-09 | uses: 2 | tier: archive-candidate | origin: 2026-12-09-180839 -->
