@@ -6,7 +6,9 @@
 > read path, so it adds **zero default token cost**; an agent scans it before proposing an
 > architectural change. **Proposals are not ADRs:** work under
 > consideration lives in the sibling register `RFC.md` (`RFC-NNNN`, its own sequence) and
-> reaches this ledger only on acceptance.
+> reaches this ledger only on acceptance. **Only decisions in force are listed here:** an
+> entry that is superseded or deprecated moves to the sibling `ARCHIVE.md`, which keeps the
+> history.
 
 ## What an ADR is (and is not)
 
@@ -39,12 +41,16 @@ change that conflicts with an accepted ADR proposes a superseding one.
 - **Status:** `Accepted` → `Superseded` / `Deprecated`. An entry is written only when a
   decision is accepted; work under consideration lives in `RFC.md`, never here as `Proposed`
   — a withdrawn proposal has no honest ledger status.
-- **Never deleted.** A decision that no longer holds is **superseded** (replaced by a newer
-  ADR) or **deprecated** (no longer relevant, not replaced) — the old entry stays in place,
-  its `Status` updated. History is the point.
-- To supersede: add a new ADR, set the old one to `Status: Superseded by ADR-NNNN`, and the
-  new one to `Supersedes: ADR-NNNN`.
-- Numbering is monotonic; entries are listed **newest first**.
+- **In force here, history in `ARCHIVE.md` — never deleted.** A decision that no longer holds
+  is **superseded** (replaced by a newer ADR) or **deprecated** (expired or invalidated: no
+  longer relevant, not replaced). Its `Status` is updated and the entry moves, whole, to the
+  sibling `ARCHIVE.md` in the same change. So this ledger lists only the decisions in force,
+  and stays short enough to scan however often decisions are replaced; the archive keeps the
+  history.
+- To supersede: add a new ADR with `Supersedes: ADR-NNNN`, set the old one to
+  `Status: Superseded by ADR-NNNN`, and move the old one to `ARCHIVE.md`.
+- Numbering is monotonic and a number is never reused — a gap here is an entry in
+  `ARCHIVE.md`; entries are listed **newest first**.
 
 ## Format
 

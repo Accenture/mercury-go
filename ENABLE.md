@@ -1104,7 +1104,7 @@ Print a clear summary including migration details if Mode C ran:
   • memory/archive/INDEX.md
   • memory/sessions/<first enable log>  (Fresh Enable — records the enable + chosen discovery depth)
   • .agent/schema.md, .agent/version.md  (v<version>)
-  • docs/arch-decisions/ADR.md + RFC.md  (only if adopted in Step 10 — the optional governance pair)
+  • docs/arch-decisions/ADR.md + ARCHIVE.md + RFC.md  (only if adopted in Step 10 — the optional governance pair; the ledger comes with its archive)
   • DECAY.md, REVIEW.md, SKILLS.md, MERGE.md
   • agent-skills/  (built-in skills: memory-lint, second-opinion, apply-critique — + regenerated adapters)
   • AGENTS.md  (one-line pointer), CLAUDE.md, GEMINI.md, .cursorrules,
@@ -1142,11 +1142,13 @@ After reporting, offer:
 >   (c) Both
 >   (d) Adopt the governance pair — an ADR ledger + RFC proposal register under
 >       docs/arch-decisions/ (optional; skeletons, read on demand, zero default token cost;
->       an ADR is written only when a decision is accepted, proposals live in RFC.md)
+>       an ADR is written only when a decision is accepted, proposals live in RFC.md; the
+>       ledger lists the decisions in force, superseded ones move to its ARCHIVE.md)
 >   (e) Done"
 
-Respond accordingly. For (d), run `reconcile --apply --adopt docs/arch-decisions/` (or copy the two
-skeletons from `templates/docs/arch-decisions/` by hand) and list them in the Step 9 report. This
+Respond accordingly. For (d), run `reconcile --apply --adopt docs/arch-decisions/` (or copy the
+skeletons from `templates/docs/arch-decisions/` by hand — `ADR.md`, its `ARCHIVE.md`, and `RFC.md`)
+and list them in the Step 9 report. This
 offer is made **once**, here; a later upgrade lists an unadopted pair as an `optional` note and
 never asks again (`MANIFEST.md` — policy `optional`, v4.42.0). The team adopts later, if ever, by
 saying so.

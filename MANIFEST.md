@@ -96,6 +96,7 @@ the sanctioned contributor/consumer fork structure (v4.38.0 — see the AGENTS.m
 | memory/smoke-test.md | templates/memory/smoke-test.md | seed-generate | all | step:5f |
 | memory/vision.md | templates/memory/vision.md | seed-generate | all | step:5g |
 | docs/arch-decisions/ADR.md | templates/docs/arch-decisions/ADR.md | optional | all | - |
+| docs/arch-decisions/ARCHIVE.md | templates/docs/arch-decisions/ARCHIVE.md | optional | all | - |
 | docs/arch-decisions/RFC.md | templates/docs/arch-decisions/RFC.md | optional | all | - |
 | .agent/version.md | templates/.agent/version.md | stamp | all | - |
 
@@ -142,9 +143,15 @@ Row notes (the table stays machine-lean; nuance lives here):
 - **docs/arch-decisions/ADR.md + RFC.md — the governance pair** (v4.42.0, `optional`): the ADR
   ledger and its proposal register are skeletons a team *adopts*, not a layer the tool installs
   — governance is offered, never imposed ("never heavyweight"). Fresh enable offers the pair once
-  (Step 10); `reconcile --apply --adopt docs/arch-decisions/` copies both skeletons (a path ending
+  (Step 10); `reconcile --apply --adopt docs/arch-decisions/` copies the skeletons (a path ending
   in `/` adopts every optional row under it). Present copies are never touched; absent ones are
   listed as `optional` notes and never count toward convergence.
+- **docs/arch-decisions/ARCHIVE.md — the ledger's archive** (v4.43.0, `optional`): the second
+  file of the ledger, not a third thing to adopt. The ledger lists only the decisions in force; a
+  superseded or deprecated entry moves, whole, to the archive. It is adopted with the pair — the
+  `docs/arch-decisions/` prefix covers it. A repository that adopted the pair before v4.43.0
+  takes it through that release's Semantic step, which also moves the entries no longer in
+  force. Without the pair the row is one more `optional` note.
 - **Drift on verbatim rows** is expected on an older target (staleness, resolved by
   re-copy) but can also be a local customization — the dry-run lists every drifted file
   *before* apply so the agent can arbitrate (`ENABLE.md` §5i warn-before-clobber; a genuine
@@ -184,6 +191,7 @@ in the named `UPGRADE.md` rung. Mode B = reconcile + the applicable rows + stamp
 | 4.41.2 | 4.41.1 -> 4.41.2 | Protocol text changed (ADR paragraph: an entry is written only when a decision is accepted; proposals live in the repo's register, e.g. docs/arch-decisions/RFC.md with RFC-NNNN ids, never as a Proposed ADR): re-copy a target memory/PROTOCOL.md still byte-identical to the 4.41.1 template; arbitrate a customized one per ENABLE.md 5i. Optional by hand: change the header example id in memory/continuity.md to <kebab-id> (the parser fix covers it either way); if docs/arch-decisions/ADR.md holds Proposed entries, the human resolves them once. |
 | 4.42.1 | 4.42.0 -> 4.42.1 | Protocol text changed (Maintain memory: track every fact id relied on - it shaped a decision; an edit or a closure is always a use, a read that shaped nothing is not; nothing catches an undeclared consultation, so declare it when writing the log): re-copy a target memory/PROTOCOL.md still byte-identical to the 4.42.0 template; arbitrate a customized one per ENABLE.md 5i. A local convention that already says this may shrink to a pointer to the protocol text. |
 | 4.42.5 | 4.42.4 -> 4.42.5 | Protocol text changed (Work from intent, ADR paragraph: if the ledger exists, scan it and the register's open proposals before proposing an architectural change - a new or changed Key Decision or Architectural Invariant, the design of a feature that may change the architecture, or anything else that would warrant an ADR, never routine work such as a bug fix; a Key Decision an ADR formalizes fades and is archived like any other fact, keeping its (ADR-NNNN) number in the archive, and the accepted ADR is then the authoritative source; a change that conflicts with an accepted ADR proposes a superseding one): re-copy a target memory/PROTOCOL.md still byte-identical to the 4.42.4 template; arbitrate a customized one per ENABLE.md 5i. A local rule that already says this may shrink to a pointer to the protocol text. Where the governance pair is adopted, the ledger is an optional row and is never re-copied; its header needs no edit - one that says the ledger is read on demand is already valid, since the trigger defines the demand (the wording in templates/docs/arch-decisions/ADR.md is there for a team that wants it). Optional by hand: a Key Decision pinned tier: core only to keep an ADR-backed decision in the read path may be unpinned - the human decides. |
+| 4.43.0 | 4.42.7 -> 4.43.0 | Protocol text changed (Work from intent, ADR paragraph: a superseded ADR is marked Superseded/Deprecated and moved, whole, to the sibling ARCHIVE.md, created if absent - the ledger lists only the decisions in force and the archive keeps the history; an ADR is never deleted): re-copy a target memory/PROTOCOL.md still byte-identical to the 4.42.7 template; arbitrate a customized one per ENABLE.md 5i. Only where docs/arch-decisions/ADR.md exists: adopt docs/arch-decisions/ARCHIVE.md (reconcile --apply --adopt docs/arch-decisions/ARCHIVE.md, or copy the skeleton; an ARCHIVE.md already there is used as it is), then move every entry whose decision is no longer in force - Status Superseded or Deprecated, or a local equivalent such as Expired or Invalidated - from the ledger into it, byte for byte, newest first. Nothing is deleted or rewritten and no number is reused. An Accepted entry stays, also one that a later ADR only amends (when unsure, leave it and name it in the report); a Proposed entry stays for the human to resolve (4.41.2). The ledger is an optional row and is never re-copied: by hand, change its lifecycle sentence where it says a superseded entry stays in place, and repair links that pointed at a moved entry. Name the moved numbers in the upgrade report. Without the pair: nothing to do, and the pair is not offered during an upgrade. |
 
 ## Tool-only (never installed)
 

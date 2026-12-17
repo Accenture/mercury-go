@@ -7,7 +7,7 @@
 ## Project State
 
 - **project:** agent-memory
-- **status:** v4.42.7 — official Accenture open source in the Mercury family (graduated 2026-09-10; home `Accenture/mercury-go`, docs `accenture.github.io/mercury-go`); a vendor-neutral, no-code (markdown) shared-AI-memory + AI-enablement tool: backward memory (decay/review/archive), forward VBDI loop, cross-vendor skills layer, declarative enable/upgrade (MANIFEST reconcile), forge-aware ritual triggers (GitHub/GitLab/AzDO), the merge-scale thread layout (`memory/open-threads/`), and the stalled-thread human closure gate (`[thread-stale]` + `REVIEW.md` step 8). Detail: What's Been Built below; per-version history: `UPGRADE.md` + session logs.
+- **status:** v4.43.0 — official Accenture open source in the Mercury family (graduated 2026-09-10; home `Accenture/mercury-go`, docs `accenture.github.io/mercury-go`); a vendor-neutral, no-code (markdown) shared-AI-memory + AI-enablement tool: backward memory (decay/review/archive), forward VBDI loop, cross-vendor skills layer, declarative enable/upgrade (MANIFEST reconcile), forge-aware ritual triggers (GitHub/GitLab/AzDO), the merge-scale thread layout (`memory/open-threads/`), and the stalled-thread human closure gate (`[thread-stale]` + `REVIEW.md` step 8). Detail: What's Been Built below; per-version history: `UPGRADE.md` + session logs.
 - **last_enabled:** 2026-06-12
 - **last_review:** 2026-12-11 | through 2026-12-11-190245
 - **last_invariant_check:** 2026-12-11 | through 2026-12-11-190245 (all 6 confirmed by Eric at the review, on the review's read — no walkthrough; thread `reverify-invariants-20261211`)
@@ -112,7 +112,7 @@ GitHub Copilot, GPT/Codex agents, Zed AI, Gemini CLI, Kiro.
   **Org-home PR and release creation need the `acn-ericlaw` account** — the Enterprise Managed User
   account is refused for `createPullRequest` and lacks the `workflow` scope for releases (2026-09-10,
   2026-09-16/17): switch, create, switch back.
-  <!-- id: github-origin-mercury-go | created: 2026-09-10 | last_used: 2026-12-11 | uses: 33 | tier: active | supersedes: github-origin-git-ops | origin: 2026-09-10-152543 -->
+  <!-- id: github-origin-mercury-go | created: 2026-09-10 | last_used: 2026-12-17 | uses: 34 | tier: active | supersedes: github-origin-git-ops | origin: 2026-09-10-152543 -->
 - Git hook entrypoints dispatch ordered fragments (ADR-0007) — `.githooks/pre-commit` and
   `.githooks/post-commit` stay minimal and stable; executable `.githooks/<hook>.d/*` fragments run
   in C-locale filename order, all fragments run, and the first non-zero status is returned.
@@ -149,7 +149,7 @@ GitHub Copilot, GPT/Codex agents, Zed AI, Gemini CLI, Kiro.
   `refresh-metadata`'s only input, so the fact would decay while live. This repo's 21 `thread-ot-…`
   files stay as they are. The `thread-` filename prefix itself is a parked backlog
   (`open-threads-filename-prefix`).
-  <!-- id: id-naming-no-kind-prefix | created: 2026-09-18 | last_used: 2026-12-09 | uses: 6 | tier: active | origin: 2026-09-18-215724 -->
+  <!-- id: id-naming-no-kind-prefix | created: 2026-09-18 | last_used: 2026-12-09 | uses: 6 | tier: archive-candidate | origin: 2026-09-18-215724 -->
 - **The ADR ledger records decisions only; proposals live in an `RFC.md` register (ADR-0008)** (Eric, 2026-09-18,
   on the mercury-composable team's report; shipped v4.41.2). The protocol's old "propose a newer ADR …
   and wait for human approval" put non-decisions into the decision record — their ledger held five
@@ -163,7 +163,7 @@ GitHub Copilot, GPT/Codex agents, Zed AI, Gemini CLI, Kiro.
   resolves them once by hand (mercury holds six as of 2026-09-18). Adopted here the same day:
   `docs/arch-decisions/RFC.md` opened with RFC-0001…0004 (three from open threads, one proposing to
   formalize this rule as ADR-0008 — the maintainer's gate).
-  <!-- id: adr-ledger-decisions-only | created: 2026-09-18 | last_used: 2026-12-09 | uses: 11 | tier: active | origin: 2026-09-18-230858 -->
+  <!-- id: adr-ledger-decisions-only | created: 2026-09-18 | last_used: 2026-12-17 | uses: 12 | tier: active | origin: 2026-09-18-230858 -->
 - **The governance pair is an opt-in seed — offered once, never imposed (ADR-0009)** (Eric, 2026-09-18, RFC-0005;
   shipped v4.42.0). Sample `docs/arch-decisions/ADR.md` + `RFC.md` skeletons ship as `templates/`, but under a
   new MANIFEST policy `optional`: installed only on an explicit `--adopt <target>` (a `dir/` prefix adopts every
@@ -173,7 +173,7 @@ GitHub Copilot, GPT/Codex agents, Zed AI, Gemini CLI, Kiro.
   the pair after a team deletes it — the "deliberately absent" shape `seed-copy` cannot express
   (`ot-seed-copy-deliberate-absence`, RFC-0002 option b, now concrete). Half the family adopted ledgers by
   hand before this existed (mercury-composable 24 ADRs + a register, mercury 18).
-  <!-- id: governance-pair-optional-seed | created: 2026-09-18 | last_used: 2026-12-09 | uses: 4 | tier: active | origin: 2026-09-18-234620 -->
+  <!-- id: governance-pair-optional-seed | created: 2026-09-18 | last_used: 2026-12-17 | uses: 5 | tier: active | origin: 2026-09-18-234620 -->
 - **A fact consulted to make a decision is a use — declare it; a review reads for a faded fact's subject
   before archiving it** (maintainer, 2026-10-04, on the mercury-composable / mercury field report; shipped
   v4.42.1). *Relied on* = it shaped a decision (you would have decided differently without it); an edit
@@ -223,7 +223,21 @@ GitHub Copilot, GPT/Codex agents, Zed AI, Gemini CLI, Kiro.
   decision `tier: core`. No `memory-lint` check detects an architectural proposal. **A ledger header that says
   "read on demand" stays valid** (maintainer, 2026-12-09, at the family rollout): the trigger defines the
   demand, so an adopted ledger's header needs no edit.
-  <!-- id: adr-authoritative-after-fade | created: 2026-12-09 | last_used: 2026-12-11 | uses: 4 | tier: active | origin: 2026-12-09-182445 -->
+  <!-- id: adr-authoritative-after-fade | created: 2026-12-09 | last_used: 2026-12-17 | uses: 5 | tier: active | origin: 2026-12-09-182445 -->
+- **The ADR ledger lists only the decisions in force (ADR-0011); a superseded or deprecated ADR moves to a
+  sibling `ARCHIVE.md`** (maintainer, 2026-12-17; in the tree as v4.43.0). In a larger project ADRs are superseded
+  regularly, and under the earlier rule — a replaced entry stays in place with its `Status` updated — the
+  ledger grew with every replacement. Now an entry whose decision no longer holds (superseded; or deprecated:
+  expired or invalidated) has its `Status` updated and moves, whole, to `docs/arch-decisions/ARCHIVE.md` in
+  the same change: moved, never deleted, its number never reused. The archive is a third `optional` row,
+  adopted with the governance pair; it is read on demand and is not part of the scan before an architectural
+  change. `archive-fact` reads the archive's `formalizes:` links too, so a fact whose ADR has moved keeps its
+  number — listed apart, not as a handover. Existing adopters take it by a Semantic step: adopt the archive,
+  move the entries no longer in force byte for byte, and change the ledger's own lifecycle sentence by hand
+  (an `optional` row is never re-copied). An `Accepted` entry that a later ADR only amends stays, and so does
+  a `Proposed` one. The `RFC.md` register is unchanged. The maintainer accepted these choices the same day
+  and the rule is formalized as ADR-0011. Here: ADR-0004 moved.
+  <!-- id: adr-ledger-in-force-only | created: 2026-12-17 | last_used: 2026-12-17 | uses: 1 | tier: working | origin: 2026-12-17-180254 -->
 
 ## Open Threads
 

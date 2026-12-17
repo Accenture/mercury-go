@@ -19,6 +19,62 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 > `accenture.github.io/mercury-go`). This is a status change, not a release: `VERSION` stays
 > **4.39.2**, there is no upgrade rung, and enabled repositories need no action.
 
+## Version 4.43.0, 12/17/2026
+
+> **The ADR ledger lists only decisions in force; superseded and deprecated ADRs move to `ARCHIVE.md` (MINOR).**
+> The maintainer's request. In a larger project ADRs are superseded regularly. Under the earlier rule a replaced
+> entry stayed in the ledger with its `Status` updated, so the ledger grew with every replacement: the decisions
+> that hold sat among those that do not, a reader had to check each entry's status, and the scan an agent makes
+> before proposing an architectural change (v4.42.5) read more each time. The ledger now lists the decisions in
+> force, and a sibling archive keeps the history.
+
+### Added
+
+- **`docs/arch-decisions/ARCHIVE.md` — the ledger's archive** (skeleton:
+  `templates/docs/arch-decisions/ARCHIVE.md`, a third `optional` row in `MANIFEST.md`). It holds every ADR whose
+  decision is no longer in force, moved from the ledger whole. It is adopted with the governance pair — the
+  `docs/arch-decisions/` prefix covers it — and is never imposed. It is read on demand: to follow a
+  `Supersedes:` link, to learn why an earlier decision was dropped, or for an audit. It is not part of the scan
+  before an architectural change.
+- **`.agent/schema.md`:** an `ARCHIVE.md` section — moved never deleted, whole, a number never reused, newest
+  first.
+- **Mirrored tests.** `archive-fact`: a fact whose ADR sits in the archive keeps the number without a handover,
+  and the archive is read without a ledger (17 Python, 16 Node; both checked red first against the v4.42.7
+  helper). Reconcile: the archive is adopted beside an existing ledger, which is left untouched (43 each).
+- **Lockstep:** `MANIFEST.md` row, row note and Semantic steps row; `UPGRADE.md` row + `4.42.7 → 4.43.0` rung;
+  README table and tree; `ENABLE.md` Step 9 and Step 10; the enable and upgrade guides; the docs site
+  navigation; `VERSION` → 4.43.0.
+
+### Changed
+
+- **The ledger rule.** An entry whose decision no longer holds — superseded by a newer ADR, or deprecated
+  (expired or invalidated: no longer relevant, not replaced) — has its `Status` updated and moves, whole, to
+  the sibling `ARCHIVE.md` in the same change. It was left in place before. An ADR is still never deleted, and
+  a number is never reused: a gap in the ledger's numbering is an entry in the archive. The rule is stated in
+  the ledger skeleton (`templates/docs/arch-decisions/ADR.md`), `.agent/schema.md`, `DECAY.md` §12 and
+  `REVIEW.md` steps 4 and 10.
+- **Protocol** (*Work from intent*, both copies): a superseded ADR is marked `Superseded`/`Deprecated` and
+  moved, whole, to the sibling `ARCHIVE.md`, created if absent. The sentence before it says *memory archive*
+  where it means the archive a fact goes to, since there are now two archives to tell apart.
+- **`archive-fact` (both runtimes):** reads the `formalizes:` links of the archive as well as the ledger; an id
+  named by several entries maps to the newest. A superseded fact is usually archived after its ADR has moved,
+  and without this its `INDEX.md` line would lose the `(ADR-NNNN)` number that v4.42.5 guarantees. Such a fact
+  is listed apart in the output, under `ADR in the archive`, and is not a handover, because that decision is no
+  longer in force. A repository with neither file sees no change.
+- **This repository's ledger:** ADR-0004 (superseded by ADR-0006 on 2026-06-16) moved to
+  `docs/arch-decisions/ARCHIVE.md`, byte for byte. **ADR-0011** records this release's decision, accepted by
+  the maintainer. The ledger lists the ten decisions in force.
+
+### Upgrade
+
+- **Semantic steps.** The protocol text: re-copy a `memory/PROTOCOL.md` still identical to the v4.42.7
+  template, arbitrate a customized one. And, only where `docs/arch-decisions/ADR.md` exists: adopt the archive
+  and move the entries no longer in force into it, byte for byte. An `Accepted` entry that a later ADR only
+  amends stays, and so does a `Proposed` one. The ledger is an `optional` row and is never re-copied, so its own
+  lifecycle sentence is changed by hand. A repository without the pair has nothing to do.
+- **Not changed:** no `memory-lint` check, no memory-file shape, no hook, no CI floor. The `RFC.md` register is
+  as it was — a promoted or withdrawn proposal stays there.
+
 ## Version 4.42.7, 12/11/2026
 
 > **`memory-lint`'s suites commit no datasource password property (PATCH).** A repository credential scan in the

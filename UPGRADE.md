@@ -156,6 +156,7 @@ dev-numbered 4.22–4.25 — into a single MINOR over the released 4.21.0.)*
 | 4.42.5 | **Once its fact has faded, the ADR is the authoritative source — the ledger is scanned before an architectural change (PATCH):** a contributor's report (issue #25, 2026-12-08, on v4.42.4): a settled Key Decision is rarely referenced again, so the review archives it together with its `(ADR-NNNN)` tag, and afterwards nothing an agent reads at session start points to the ledger — it can propose a change that conflicts with an accepted ADR without having read it. The tool's own text made the gap wider than reported: the tag was documented as a pointer for humans and not a cue to open the ledger, the `DECAY.md` §10 write-time check scanned live facts only, and supersession was keyed on a tagged fact that no longer existed. The maintainer's ruling: a fact realized by an ADR can fade, and the ADR becomes the authoritative source — that is the purpose of an ADR (RFC-0007 option a → ADR-0010). So the fade stays, and the protocol (*Work from intent*) has the agent scan the ledger and the register's open proposals before proposing an architectural change — a new or changed Key Decision or Architectural Invariant, the design of a feature that may change the architecture, or anything else that would warrant an ADR; routine work such as a bug fix is not a trigger. A change that conflicts with an accepted ADR proposes a superseding one. A fact that fades this way keeps its `(ADR-NNNN)` number: `archive-fact` reads the ledger's `formalizes:` links and guarantees the number in the archive index line. `DECAY.md` §10 and §12, `REVIEW.md` steps 4 and 10 (an `ADR handover` line in the summary), `.agent/schema.md` and the ledger skeleton follow. No memory-lint check and no memory-file shape changed. Protocol text changed → semantic row |
 | 4.42.6 | **`archive-fact` builds no pattern from ledger text (PATCH):** a field static-analysis scan (Snyk Code, CWE-400; 2026-12-11, on v4.42.5) reported a Regular Expression Denial of Service path in `archive-fact.mjs`: `with_adr`, added in v4.42.5, put the ADR number read from the ledger into `new RegExp(…)`, and the scanner traces the `--root` argument through the ledger file to that call. The value could not carry a pattern — the ledger read keeps digits only, so the text is always `ADR-` and a number, and the expression built from it has no repetition — but the line's safety rested on a filter in another function, the Node port had dropped the escape its Python original applied, and a field pipeline gates on the finding. Both runtimes now find the note's ADR numbers with a fixed pattern and compare them with the ledger's number as text; nothing read from a file is compiled. Output is unchanged, except that Python now uses ASCII word boundaries as Node does (a note with a non-ASCII letter directly before the number no longer gets it twice). `SKILLS.md` (Authoring) gains the house rule. No protocol change; converges by re-copy of `agent-skills/archive-fact/` and `SKILLS.md` |
 | 4.42.7 | **`memory-lint`'s suites commit no datasource password property (PATCH):** a repository credential scan in the field (2026-12-11, on v4.42.6) reported `agent-skills/memory-lint/scripts/test_memory_lint.py`: a pattern rule for JDBC passwords matched the fixture line that writes a `spring.datasource` password property into a temporary `.properties` file. What the rule took for the password is the f-string placeholder `{secret}` — the dummy value has been built at runtime since 2026-08-14, so the file holds no credential — but the rule matches the committed shape (the key, the assignment and whatever follows), the file ships into every enabled repository, and a field pipeline gates on the finding. Both suites now assemble the key at runtime, as they do the value; the Node line was not reported and is changed with the Python one. A mirrored self-check reads the shipped scripts for a datasource or JDBC password key followed by a value and for a database URL with inline credentials (90 tests per runtime). No linter code changed, so lint output is unchanged. `SKILLS.md` (Authoring) gains the house rule. No protocol change; converges by re-copy of `agent-skills/memory-lint/` and `SKILLS.md` |
+| 4.43.0 | **The ADR ledger lists only decisions in force; superseded and deprecated ADRs move to `ARCHIVE.md` (MINOR):** the maintainer's request (2026-12-17, on v4.42.7). In a larger project ADRs are superseded regularly. Under the earlier rule a replaced entry stayed in the ledger with its `Status` updated, so the ledger grew with every replacement: the decisions that hold sat among those that do not, and the scan an agent makes before an architectural change (v4.42.5) read more each time. Now `docs/arch-decisions/ADR.md` lists only the decisions in force, and an entry that is superseded or deprecated (expired, invalidated) moves, whole, to the sibling `docs/arch-decisions/ARCHIVE.md` in the change that sets its `Status` — moved, never deleted, its number never reused. The archive ships as a third `optional` skeleton, adopted with the governance pair; it is read on demand and is not part of the scan. The protocol (*Work from intent*), `.agent/schema.md` (a new `ARCHIVE.md` section), `DECAY.md` §12, `REVIEW.md` steps 4 and 10 and the ledger skeleton carry the rule. `archive-fact` (both runtimes) reads the archive's `formalizes:` links too, so a fact whose ADR has moved still carries its `(ADR-NNNN)` number into the memory archive — listed apart, not as a handover. Semantic steps: the protocol text, and — only where the ledger is adopted — add the archive and move the entries no longer in force. Dogfooded: ADR-0004 moved; the decision is ADR-0011 |
 
 
 Each enabled repo records what it is on in **`.agent/version.md`**:
@@ -2985,3 +2986,75 @@ line that writes a `spring.datasource` password property into a temporary `.prop
 `grep -cF "datasource.password" agent-skills/memory-lint/scripts/test_memory_lint.*` prints `0` for both files;
 the reconcile converges. The scanner's rules are not published, so its next run in the installation is the
 confirmation that the finding is gone.
+
+## Rung: 4.42.7 → 4.43.0 — the ADR ledger lists only decisions in force; superseded and deprecated ADRs move to `ARCHIVE.md` (MINOR)
+
+**What changed:** the maintainer's request (2026-12-17, on v4.42.7). In a larger project ADRs are superseded
+regularly. Under the earlier rule a superseded or deprecated entry stayed in the ledger with its `Status`
+updated, so the ledger grew with every replacement. The decisions that hold sat among those that do not, a
+reader had to check each entry's status, and the scan an agent makes before proposing an architectural change
+(v4.42.5) read more each time.
+
+- **The rule (ADR-0011).** `docs/arch-decisions/ADR.md` lists only the decisions in force. An entry whose
+  decision no longer holds — superseded by a newer ADR, or deprecated (expired or invalidated: no longer
+  relevant, not replaced) — has its `Status` updated and moves, whole, to the sibling
+  `docs/arch-decisions/ARCHIVE.md` in the same change. Moved, never deleted; a number is never reused, so a
+  gap in the ledger's numbering is an entry in the archive.
+- **`docs/arch-decisions/ARCHIVE.md`** ships as a third `optional` skeleton
+  (`templates/docs/arch-decisions/ARCHIVE.md`). It is the ledger's second file, adopted with the governance
+  pair: the `docs/arch-decisions/` prefix covers it. It is read on demand — to follow a `Supersedes:` link, to
+  learn why an earlier decision was dropped, or for an audit — and is **not** part of the scan before an
+  architectural change, which reads the ledger and the register's open proposals.
+- **Protocol** (*Work from intent*): a superseded ADR is marked `Superseded`/`Deprecated` and moved, whole, to
+  the sibling `ARCHIVE.md` (created if absent); an ADR is never deleted. The same paragraph now says *memory
+  archive* where it means the fact's archive, since there are two archives to tell apart.
+- **`archive-fact` (both runtimes):** the helper reads the `formalizes:` links of the archive as well as the
+  ledger; an id named by several entries maps to the newest. A superseded fact is usually archived after its
+  ADR has moved, and without this its `INDEX.md` line would lose the number v4.42.5 guarantees. Such a fact is
+  listed apart, under `ADR in the archive`, and is not a handover — that decision is no longer in force.
+- **`.agent/schema.md`** gains an `ARCHIVE.md` section and the ledger section's lifecycle names the move.
+  **`DECAY.md` §12** and **`REVIEW.md` steps 4 and 10** follow; the ledger skeleton's header and *Lifecycle*
+  bullets state the rule.
+
+No `memory-lint` check and no memory-file shape changed. A repository that never adopted the governance pair
+is unaffected apart from one more `optional` note in the dry-run.
+
+**Steps:**
+
+1. **Reconcile** (or hand-walk `MANIFEST.md`): re-copies the archive-fact built-in (both runtimes, tests,
+   `SKILL.md`), `DECAY.md`, `REVIEW.md` and `.agent/schema.md`. The dry-run's notes gain one `optional` line,
+   `docs/arch-decisions/ARCHIVE.md` — **reference only** where the pair is not adopted. Hooks and CI floors are
+   unchanged; the skill's description did not change, so adapters need no re-sync.
+2. **Protocol text changed — the mandated Semantic step:** if the target's `memory/PROTOCOL.md` is
+   byte-identical to the **4.42.7** template, re-copy it. If customized, arbitrate per `ENABLE.md` §5i: the
+   last sentence of the ADR paragraph of *Work from intent* now moves a superseded ADR to `ARCHIVE.md`, and
+   the sentence before it says *memory archive* — never drop local directives.
+3. **Only where `docs/arch-decisions/ADR.md` exists — add the archive and move the entries no longer in
+   force.** A repository without the pair skips this step, and the pair is not offered during an upgrade
+   (v4.42.0).
+   - **Adopt the archive:** `reconcile --apply --adopt docs/arch-decisions/ARCHIVE.md`, or copy
+     `templates/docs/arch-decisions/ARCHIVE.md` by hand. An `ARCHIVE.md` the team already keeps there is
+     never touched: use it as it is.
+   - **Move** each entry whose decision is no longer in force — `Status` `Superseded …` or `Deprecated`, or a
+     local equivalent such as `Expired` or `Invalidated` — from the ledger into the archive: from its heading
+     to the end of its Rationale, byte for byte, newest first by number. Nothing is deleted or rewritten, and
+     no number is reused. Take out the skeleton's *No entries yet* line once an entry is there.
+   - **What stays in the ledger:** every `Accepted` entry, including one that a later ADR only amends or
+     partly replaces — when unsure, leave it and name it in the report. A `Proposed` entry also stays: it is
+     not a decision, and the human resolves it (v4.41.2).
+   - **The ledger's own text.** The ledger is an `optional` row, so an upgrade never re-copies it. By hand,
+     change its lifecycle sentence where it says a superseded entry stays in place — the skeleton's header
+     sentence and *Lifecycle* bullets are there to take — and repair any link that pointed at a moved entry.
+   - **Nothing to move?** The archive stays as the skeleton, ready for the first supersession.
+   - **Report:** name the moved ADR numbers in the upgrade report and in the upgrade's session log. Memory
+     is untouched: `formalizes:` links move with their entries, and no continuity fact changes.
+4. **Stamp** `.agent/version.md` → `version: 4.43.0`, `last_upgraded: <today>`, preserving `enabled_with` and
+   `mode`. Use an edit/read-before-write path, never truncate first.
+
+**Verify:** `memory-lint` output is unchanged by the upgrade (no check changed); the reconcile converges, with
+`docs/arch-decisions/ARCHIVE.md` reported `ok — adopted` where the ledger exists; every numbered entry left in
+the ledger is `Accepted` (or a `Proposed` one awaiting the human), and every entry taken out of it is in
+`ARCHIVE.md` byte for byte; `archive-fact --id <a fact whose ADR moved> --dry-run` shows `(ADR-NNNN)` in the
+line and lists it under `ADR in the archive`. In the tool repo the reconcile suites pass with 43 mirrored
+tests each, the archive-fact suites with 17 (Python) and 16 (Node), and `--check-manifest` is OK in both
+runtimes.
