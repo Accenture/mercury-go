@@ -3037,14 +3037,21 @@ is unaffected apart from one more `optional` note in the dry-run.
      never touched: use it as it is.
    - **Move** each entry whose decision is no longer in force — `Status` `Superseded …` or `Deprecated`, or a
      local equivalent such as `Expired` or `Invalidated` — from the ledger into the archive: from its heading
-     to the end of its Rationale, byte for byte, newest first by number. Nothing is deleted or rewritten, and
-     no number is reused. Take out the skeleton's *No entries yet* line once an entry is there.
+     to the end of its Rationale, whole, newest first by number. Nothing is deleted or rewritten, and no
+     number is reused. Take out the skeleton's *No entries yet* line once an entry is there.
+   - **Repair the links that now cross the two files** — the one edit to a moved entry. A ledger whose
+     entries link each other by same-file anchors has them in both directions: in a moved entry,
+     `#adr-NNNN` pointing at an entry still in the ledger becomes `ADR.md#adr-NNNN` (its
+     `Superseded by` link is the usual case); in the ledger, a link to a moved entry becomes
+     `ARCHIVE.md#adr-NNNN` (a `Supersedes:` link, or a mention in a Rationale). A link between two moved
+     entries stays as it is.
    - **What stays in the ledger:** every `Accepted` entry, including one that a later ADR only amends or
      partly replaces — when unsure, leave it and name it in the report. A `Proposed` entry also stays: it is
      not a decision, and the human resolves it (v4.41.2).
    - **The ledger's own text.** The ledger is an `optional` row, so an upgrade never re-copies it. By hand,
      change its lifecycle sentence where it says a superseded entry stays in place — the skeleton's header
-     sentence and *Lifecycle* bullets are there to take — and repair any link that pointed at a moved entry.
+     sentence and *Lifecycle* bullets are there to take — and repair any link elsewhere in the repository
+     that pointed at a moved entry.
    - **Nothing to move?** The archive stays as the skeleton, ready for the first supersession.
    - **Report:** name the moved ADR numbers in the upgrade report and in the upgrade's session log. Memory
      is untouched: `formalizes:` links move with their entries, and no continuity fact changes.
@@ -3054,7 +3061,8 @@ is unaffected apart from one more `optional` note in the dry-run.
 **Verify:** `memory-lint` output is unchanged by the upgrade (no check changed); the reconcile converges, with
 `docs/arch-decisions/ARCHIVE.md` reported `ok — adopted` where the ledger exists; every numbered entry left in
 the ledger is `Accepted` (or a `Proposed` one awaiting the human), and every entry taken out of it is in
-`ARCHIVE.md` byte for byte; `archive-fact --id <a fact whose ADR moved> --dry-run` shows `(ADR-NNNN)` in the
+`ARCHIVE.md`, unchanged apart from repaired links; no `#adr-NNNN` link in either file points at an entry that
+is in the other; `archive-fact --id <a fact whose ADR moved> --dry-run` shows `(ADR-NNNN)` in the
 line and lists it under `ADR in the archive`. In the tool repo the reconcile suites pass with 43 mirrored
 tests each, the archive-fact suites with 17 (Python) and 16 (Node), and `--check-manifest` is OK in both
 runtimes.

@@ -92,7 +92,7 @@ agent makes before proposing an architectural change — that scan reads the led
 proposals. A fact that an archived ADR formalizes still carries the ADR's number into the memory archive,
 which `archive-fact` guarantees by reading the `formalizes:` links of both files; it is not a handover,
 because that decision is no longer in force. A repository that already keeps a ledger takes the rule through
-one upgrade step, which adds the archive and moves the entries no longer in force, byte for byte. The proposal
+one upgrade step, which adds the archive and moves the entries no longer in force, whole. The proposal
 register is unaffected. The rule lives in the protocol's *Work from intent*, in the schema, and in the ledger
 and archive skeletons.
 
@@ -113,8 +113,8 @@ describe a ledger that most adopters do not have; one upgrade step makes the mov
 text, as the 4.16.0 relocation of the ledger did); keep `archive-fact` reading the ledger alone (rejected — a
 superseded fact is usually archived after its ADR has moved, and its index line would lose the number
 ADR-0010 guarantees). **Trade-offs:** two files to keep in step, and a supersession is a larger change than a
-status edit; a link to a moved entry must be repaired; a deprecated entry leaves no line in the ledger, only a
-gap in the numbering; the archive is outside the scan, so a proposal that repeats a dropped approach is caught
+status edit; a link between an archived entry and the ledger crosses two files and is repaired when the
+entry moves, in both directions; a deprecated entry leaves no line in the ledger, only a gap in the numbering; the archive is outside the scan, so a proposal that repeats a dropped approach is caught
 only when someone opens the archive; on upgrade the agent judges which entries are no longer in force — an
 `Accepted` entry that a later ADR only amends stays, and so does a `Proposed` one; and an adopted ledger is an
 `optional` row that an upgrade never re-copies, so its own lifecycle sentence is changed by hand. The

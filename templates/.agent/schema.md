@@ -404,6 +404,9 @@ this file does not, create it at the first move.
   `status: deprecated`) change; the Rationale may gain a closing sentence saying when and why
   the decision stopped holding. `formalizes:` keeps naming the fact id, so `archive-fact` still
   finds the number when that fact is archived.
+- **Links that now cross the two files are repaired**, in either direction: a same-file link
+  such as `#adr-NNNN` becomes `ADR.md#adr-NNNN` in a moved entry, and `ARCHIVE.md#adr-NNNN`
+  where the ledger points at one.
 - **A number is never reused** — a gap in the ledger's numbering is an entry in this file.
   Entries are listed **newest first**, in the ledger's format.
 

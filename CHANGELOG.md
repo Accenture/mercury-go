@@ -69,8 +69,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Semantic steps.** The protocol text: re-copy a `memory/PROTOCOL.md` still identical to the v4.42.7
   template, arbitrate a customized one. And, only where `docs/arch-decisions/ADR.md` exists: adopt the archive
-  and move the entries no longer in force into it, byte for byte. An `Accepted` entry that a later ADR only
-  amends stays, and so does a `Proposed` one. The ledger is an `optional` row and is never re-copied, so its own
+  and move the entries no longer in force into it, whole. The one edit to a moved entry is the repair of a
+  same-file link that now crosses the two files; the ledger's links to a moved entry are repaired the same
+  way. An `Accepted` entry that a later ADR only amends stays, and so does a `Proposed` one. The ledger is an `optional` row and is never re-copied, so its own
   lifecycle sentence is changed by hand. A repository without the pair has nothing to do.
 - **Not changed:** no `memory-lint` check, no memory-file shape, no hook, no CI floor. The `RFC.md` register is
   as it was — a promoted or withdrawn proposal stays there.

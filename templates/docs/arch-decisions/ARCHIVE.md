@@ -15,6 +15,9 @@
 - **Whole.** The entry keeps its number, title, date, Abstract and Rationale as accepted —
   the reasoning is the history. Only its `Status` line and its entry comment change; its
   Rationale may gain a closing sentence saying when and why the decision stopped holding.
+- **Links that now cross the two files are repaired**, in either direction: a same-file
+  link such as `#adr-NNNN` becomes `ADR.md#adr-NNNN` in an entry moved here, and
+  `ARCHIVE.md#adr-NNNN` where the ledger points at a moved entry.
 - **A number is never reused.** A gap in the ledger's numbering is an entry in this file.
 - **Newest first**, by number, in the ledger's entry format.
 - **When to read it.** To follow a `Supersedes:` link from the ledger, to learn why an

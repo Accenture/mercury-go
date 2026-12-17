@@ -233,7 +233,8 @@ GitHub Copilot, GPT/Codex agents, Zed AI, Gemini CLI, Kiro.
   adopted with the governance pair; it is read on demand and is not part of the scan before an architectural
   change. `archive-fact` reads the archive's `formalizes:` links too, so a fact whose ADR has moved keeps its
   number — listed apart, not as a handover. Existing adopters take it by a Semantic step: adopt the archive,
-  move the entries no longer in force byte for byte, and change the ledger's own lifecycle sentence by hand
+  move the entries no longer in force whole (repairing links that now cross the two files), and change the
+  ledger's own lifecycle sentence by hand
   (an `optional` row is never re-copied). An `Accepted` entry that a later ADR only amends stays, and so does
   a `Proposed` one. The `RFC.md` register is unchanged. The maintainer accepted these choices the same day
   and the rule is formalized as ADR-0011. Here: ADR-0004 moved.
