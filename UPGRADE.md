@@ -3032,6 +3032,16 @@ is unaffected apart from one more `optional` note in the dry-run.
 3. **Only where `docs/arch-decisions/ADR.md` exists — add the archive and move the entries no longer in
    force.** A repository without the pair skips this step, and the pair is not offered during an upgrade
    (v4.42.0).
+   - **Check first whether the repository's own build reads the ledger.** Search the whole repository, and
+     read the whole result, for anything that packages `docs/arch-decisions/ADR.md` or checks its links: a
+     build include set, a snapshot file list, a test, a link checker. Read the repository's own memory for a
+     rule about pages the ledger links to. If a link from the ledger to a page that is not packaged would fail
+     there, the move needs the archive added to that packaging, or a ledger that names the archive without
+     linking to it. Both are changes to the repository's own files, which an upgrade does not make. In that
+     case leave the ledger as it is, do not adopt the archive, open a thread that names the step, what would
+     move and why it was left, and tell the human. The re-copies, the protocol step and the stamp still go
+     ahead. (Added after the family rollout, 2026-12-17: both family repositories that keep a ledger package
+     it into a snapshot whose test fails on a relative link to a page the snapshot does not carry.)
    - **Adopt the archive:** `reconcile --apply --adopt docs/arch-decisions/ARCHIVE.md`, or copy
      `templates/docs/arch-decisions/ARCHIVE.md` by hand. An `ARCHIVE.md` the team already keeps there is
      never touched: use it as it is.
