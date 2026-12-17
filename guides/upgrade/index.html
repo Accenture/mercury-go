@@ -1327,6 +1327,8 @@
       
         
       
+        
+      
     
     
     
@@ -1667,6 +1669,34 @@
     
   
     Architecture Decision Record
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../arch-decisions/ARCHIVE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR Archive
   
 
     
@@ -2032,7 +2062,9 @@ safe (idempotent).</p>
 <li><strong>Optional rows are never imposed</strong> (v4.42.0): the governance pair <code>docs/arch-decisions/ADR.md</code> +
   <code>RFC.md</code> is installed only on an explicit <code>--adopt &lt;target&gt;</code>; if your repo never adopted it, an
   upgrade lists it as an <code>optional</code> note for reference and does not ask again. Adopt any time with
-  <code>--apply --adopt docs/arch-decisions/</code>.</li>
+  <code>--apply --adopt docs/arch-decisions/</code>. The ledger's archive, <code>ARCHIVE.md</code>, comes with the pair
+  (v4.43.0): if your repo adopted the ledger earlier, the upgrade adds the archive and moves the
+  ADRs that are no longer in force into it, whole — nothing is deleted.</li>
 <li>Re-copy a stale tool-owned file from its canonical source; seed a missing one.</li>
 <li>Add missing entries to the managed <code>.gitignore</code>/<code>.gitattributes</code> blocks (add-only,
   de-duplicated — it also catches entries older upgrades never back-filled).</li>

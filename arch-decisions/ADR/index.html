@@ -18,7 +18,7 @@
         <link rel="prev" href="../../agent-cognitive-framework/">
       
       
-        <link rel="next" href="../RFC/">
+        <link rel="next" href="../ARCHIVE/">
       
       
         
@@ -1222,6 +1222,8 @@
       
         
       
+        
+      
     
     
     
@@ -1650,6 +1652,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#adr-0011-the-ledger-lists-only-the-decisions-in-force-a-superseded-or-deprecated-adr-moves-to-archivemd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ADR-0011 — The ledger lists only the decisions in force; a superseded or deprecated ADR moves to ARCHIVE.md
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#adr-0010-once-its-fact-has-faded-the-adr-is-the-authoritative-source-the-ledger-is-scanned-before-an-architectural-change" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1716,17 +1729,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#adr-0004-no-code-markdown-only-the-files-are-the-product" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        ADR-0004 — No-code, markdown-only (the files are the product)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#adr-0003-never-overwrite-never-pick-a-winner" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1763,6 +1765,34 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ARCHIVE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR Archive
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -2041,6 +2071,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#adr-0011-the-ledger-lists-only-the-decisions-in-force-a-superseded-or-deprecated-adr-moves-to-archivemd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ADR-0011 — The ledger lists only the decisions in force; a superseded or deprecated ADR moves to ARCHIVE.md
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#adr-0010-once-its-fact-has-faded-the-adr-is-the-authoritative-source-the-ledger-is-scanned-before-an-architectural-change" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2100,17 +2141,6 @@
     <span class="md-ellipsis">
       
         ADR-0005 — Upgrades are additive and non-destructive
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#adr-0004-no-code-markdown-only-the-files-are-the-product" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        ADR-0004 — No-code, markdown-only (the files are the product)
       
     </span>
   </a>
@@ -2178,7 +2208,9 @@ trade-offs it accepts. It is read <strong>on demand</strong>, not part of the pe
 read path, so it adds <strong>zero default token cost</strong> (the same footing as
 <code>docs/DESIGN-*.md</code>); an agent scans it before proposing an architectural change
 (v4.42.5). <strong>Proposals are not ADRs:</strong> work under consideration lives in the sibling
-register <code>RFC.md</code> (<code>RFC-NNNN</code>, its own sequence) and reaches this ledger only on acceptance (v4.41.2).</p>
+register <code>RFC.md</code> (<code>RFC-NNNN</code>, its own sequence) and reaches this ledger only on acceptance (v4.41.2).
+<strong>Only decisions in force are listed here:</strong> an entry that is superseded or deprecated moves
+to the sibling <code>ARCHIVE.md</code>, which keeps the history (ADR-0011, v4.43.0).</p>
 </blockquote>
 <h2 id="what-an-adr-is-and-is-not">What an ADR is (and is not)<a class="headerlink" href="#what-an-adr-is-and-is-not" title="Permanent link">&para;</a></h2>
 <p>An ADR records <em>why</em> a load-bearing architectural choice was made — the kind of
@@ -2208,11 +2240,14 @@ is not a trigger. A change that conflicts with an accepted ADR proposes a supers
 <li><strong>Status:</strong> <code>Accepted</code> → <code>Superseded</code> / <code>Deprecated</code>. An entry is written only when a decision
   is accepted (v4.41.2); work under consideration would live in a sibling <code>RFC.md</code> register with
   its own <code>RFC-NNNN</code> ids, never here as <code>Proposed</code> — a withdrawn proposal has no honest ledger status.</li>
-<li><strong>Never deleted.</strong> A decision that no longer holds is <strong>superseded</strong> (replaced by a
-  newer ADR) or <strong>deprecated</strong> (no longer relevant, not replaced) — the old entry
-  stays in place, its <code>Status</code> updated. History is the point.</li>
-<li>To supersede: add a new ADR, set the old one to <code>Status: Superseded by ADR-NNNN</code>,
-  and the new one to <code>Supersedes: ADR-NNNN</code>.</li>
+<li><strong>In force here, history in <code>ARCHIVE.md</code> — never deleted (ADR-0011, v4.43.0).</strong> A decision
+  that no longer holds is <strong>superseded</strong> (replaced by a newer ADR) or <strong>deprecated</strong> (expired or
+  invalidated: no longer relevant, not replaced). Its <code>Status</code> is updated and the entry
+  moves, whole, to the sibling <code>ARCHIVE.md</code> in the same change. So this ledger lists only
+  the decisions in force, and stays short enough to scan however often decisions are
+  replaced; the archive keeps the history.</li>
+<li>To supersede: add a new ADR with <code>Supersedes: ADR-NNNN</code>, set the old one to
+  <code>Status: Superseded by ADR-NNNN</code>, and move the old one to <code>ARCHIVE.md</code>.</li>
 </ul>
 <h2 id="format">Format<a class="headerlink" href="#format" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>## ADR-NNNN — &lt;Title&gt;
@@ -2226,18 +2261,60 @@ is not a trigger. A change that conflicts with an accepted ADR proposes a supers
 <a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>trade-offs** the decision accepts.
 </code></pre></div>
 <ul>
-<li><strong>Numbering</strong> is monotonic (<code>ADR-NNNN</code>); entries are listed <strong>newest first</strong>.</li>
+<li><strong>Numbering</strong> is monotonic (<code>ADR-NNNN</code>) and a number is never reused — a gap here is an
+  entry in <code>ARCHIVE.md</code>; entries are listed <strong>newest first</strong>.</li>
 <li><strong>Date</strong> is the persist-time UTC ISO 8601 stamp (the session-log convention) at the
   moment the decision is recorded.</li>
 </ul>
 <blockquote>
-<p><strong>Seed note.</strong> ADR-0001…0006 below were seeded <strong>2026-06-20</strong> from the five standing
+<p><strong>Seed note.</strong> ADR-0001…0006 were seeded <strong>2026-06-20</strong> from the five standing
 <code>## Architectural Invariants</code> in <code>memory/continuity.md</code>, <strong>plus the superseded
-<code>no-code-markdown-only</code> decision</strong> (ADR-0004, now archived) that ADR-0006 replaced; each
-<code>Date</code> is the original <em>decision</em> date (day granularity — the precise instant predates
-this log).</p>
+<code>no-code-markdown-only</code> decision</strong> (ADR-0004, since moved to <code>ARCHIVE.md</code>) that ADR-0006
+replaced; each <code>Date</code> is the original <em>decision</em> date (day granularity — the precise
+instant predates this log).</p>
 </blockquote>
 <hr />
+<h2 id="adr-0011-the-ledger-lists-only-the-decisions-in-force-a-superseded-or-deprecated-adr-moves-to-archivemd">ADR-0011 — The ledger lists only the decisions in force; a superseded or deprecated ADR moves to <code>ARCHIVE.md</code><a class="headerlink" href="#adr-0011-the-ledger-lists-only-the-decisions-in-force-a-superseded-or-deprecated-adr-moves-to-archivemd" title="Permanent link">&para;</a></h2>
+<p><strong>Status:</strong> Accepted · <strong>Date:</strong> 2026-12-17T18:09:09.000Z · <strong>Serves:</strong> vision-agent-memory</p>
+<!-- id: adr-0011 | status: accepted | formalizes: adr-ledger-in-force-only -->
+
+<p><strong>Abstract.</strong> The ADR ledger, <code>docs/arch-decisions/ADR.md</code>, lists only the decisions in force. An entry
+whose decision no longer holds — superseded by a newer ADR, or deprecated (expired or invalidated: no longer
+relevant, not replaced) — has its <code>Status</code> updated and moves, whole, to the sibling
+<code>docs/arch-decisions/ARCHIVE.md</code> in the same change. An ADR is never deleted and a number is never reused, so
+a gap in the ledger's numbering is an entry in the archive. The archive is the ledger's second file: it ships
+as an <code>optional</code> skeleton adopted with the governance pair, is read on demand, and is not part of the scan an
+agent makes before proposing an architectural change — that scan reads the ledger and the register's open
+proposals. A fact that an archived ADR formalizes still carries the ADR's number into the memory archive,
+which <code>archive-fact</code> guarantees by reading the <code>formalizes:</code> links of both files; it is not a handover,
+because that decision is no longer in force. A repository that already keeps a ledger takes the rule through
+one upgrade step, which adds the archive and moves the entries no longer in force, whole. The proposal
+register is unaffected. The rule lives in the protocol's <em>Work from intent</em>, in the schema, and in the ledger
+and archive skeletons.</p>
+<p><strong>Rationale.</strong> The maintainer's request (2026-12-17): in a larger project ADRs are superseded regularly, and
+the ledger should hold the active ADRs while an archive keeps the history. Under the earlier rule a replaced
+entry stayed in place with its <code>Status</code> updated. That kept the history in one file, but the ledger grew with
+every replacement: the decisions that hold sat among those that do not, a reader had to check each entry's
+status to learn what the project is committed to, and the scan before an architectural change (ADR-0010) read
+more each time. Alternatives weighed: leave replaced entries in place (the earlier rule — the cost above, and
+it grows with the project); leave a one-line pointer in the ledger for each moved entry (rejected — the ledger
+would again list decisions that are not in force, and the successor's <code>Supersedes:</code> line and the gap in the
+numbering already point to the archive); make the archive part of the scan before an architectural change
+(rejected — the scan exists so that a change does not conflict with a decision in force, and reading the
+history each time returns the cost the move removes); install the archive in every enabled repository
+(rejected — governance is offered, never imposed, ADR-0009; it is an <code>optional</code> row adopted with the pair);
+leave existing adopters to move their entries by hand whenever they choose (rejected — the protocol would
+describe a ledger that most adopters do not have; one upgrade step makes the move once, and it only moves
+text, as the 4.16.0 relocation of the ledger did); keep <code>archive-fact</code> reading the ledger alone (rejected — a
+superseded fact is usually archived after its ADR has moved, and its index line would lose the number
+ADR-0010 guarantees). <strong>Trade-offs:</strong> two files to keep in step, and a supersession is a larger change than a
+status edit; a link between an archived entry and the ledger crosses two files and is repaired when the
+entry moves, in both directions; a deprecated entry leaves no line in the ledger, only a gap in the numbering; the archive is outside the scan, so a proposal that repeats a dropped approach is caught
+only when someone opens the archive; on upgrade the agent judges which entries are no longer in force — an
+<code>Accepted</code> entry that a later ADR only amends stays, and so does a <code>Proposed</code> one; and an adopted ledger is an
+<code>optional</code> row that an upgrade never re-copies, so its own lifecycle sentence is changed by hand. The
+maintainer stated the rule, and the choices above were proposed in the conversation and accepted there on
+2026-12-17, so there is no register entry. Shipped in v4.43.0.</p>
 <h2 id="adr-0010-once-its-fact-has-faded-the-adr-is-the-authoritative-source-the-ledger-is-scanned-before-an-architectural-change">ADR-0010 — Once its fact has faded, the ADR is the authoritative source; the ledger is scanned before an architectural change<a class="headerlink" href="#adr-0010-once-its-fact-has-faded-the-adr-is-the-authoritative-source-the-ledger-is-scanned-before-an-architectural-change" title="Permanent link">&para;</a></h2>
 <p><strong>Status:</strong> Accepted · <strong>Date:</strong> 2026-12-09T18:23:13.000Z · <strong>Serves:</strong> vision-agent-memory</p>
 <!-- id: adr-0010 | status: accepted | formalizes: adr-authoritative-after-fade | proposed-as: RFC-0007 -->
@@ -2382,21 +2459,6 @@ enabled repo. <strong>Trade-off:</strong> the tool must carry a version ladder (
 warn-before-overwrite logic for locally-modified built-ins; "additive-only" also means
 superseded guidance <em>accumulates</em> rather than being deleted — which is exactly what this
 ADR lifecycle and the memory decay model then manage.</p>
-<h2 id="adr-0004-no-code-markdown-only-the-files-are-the-product">ADR-0004 — No-code, markdown-only (the files are the product)<a class="headerlink" href="#adr-0004-no-code-markdown-only-the-files-are-the-product" title="Permanent link">&para;</a></h2>
-<p><strong>Status:</strong> Superseded by ADR-0006 · <strong>Date:</strong> 2026-06-13 · <strong>Serves:</strong> vision-agent-memory</p>
-<!-- id: adr-0004 | status: superseded | formalizes: no-code-markdown-only | superseded-by: ADR-0006 -->
-
-<p><strong>Abstract.</strong> The system is <strong>no-code and markdown-only</strong>: the markdown files <em>are</em> the
-product and an AI agent is the runtime — no build, lint, or test step, nothing executes.</p>
-<p><strong>Rationale.</strong> Portability and vendor-neutrality with zero setup, and a system a human can
-audit by reading it; a CLI / daemon / index-server alternative was rejected as install +
-maintenance burden and vendor coupling. <strong>Superseded by ADR-0006 (2026-06-16):</strong> the v4.1.x
-skills layer introduced optional bundled helper <code>scripts/</code> (e.g. <code>memory-lint</code>), so the
-absolute <em>"markdown-only"</em> no longer strictly held. ADR-0006 preserves the intent in refined
-form — <em>the tool itself runs no code</em>; a skill may carry optional scripts the agent/vendor
-runs at the user's direction. <strong>Consequence:</strong> the line moved from "no script may exist" to
-"the tool executes nothing," keeping the no-install / auditable guarantees while allowing
-optional, agent-invoked helpers.</p>
 <h2 id="adr-0003-never-overwrite-never-pick-a-winner">ADR-0003 — Never overwrite, never pick a winner<a class="headerlink" href="#adr-0003-never-overwrite-never-pick-a-winner" title="Permanent link">&para;</a></h2>
 <p><strong>Status:</strong> Accepted · <strong>Date:</strong> 2026-06-13 · <strong>Serves:</strong> vision-agent-memory</p>
 <!-- id: adr-0003 | status: accepted | formalizes: never-pick-a-winner -->
@@ -2487,13 +2549,13 @@ vendor settings) — the safety boundary is worth more than the feature.</p>
         
         
           
-          <a href="../RFC/" class="md-footer__link md-footer__link--next" aria-label="Next: Proposal Register (RFC)">
+          <a href="../ARCHIVE/" class="md-footer__link md-footer__link--next" aria-label="Next: ADR Archive">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Proposal Register (RFC)
+                ADR Archive
               </div>
             </div>
             <div class="md-footer__button md-icon">
