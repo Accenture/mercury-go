@@ -4,4 +4,4 @@
   built-ins named and seven in the tree, and nothing in the window's work against an invariant. No walkthrough
   this time (the 2026-08-22 check had one). Due at 43 sessions; next due 40 sessions on.
   raised and closed in 2026-12-11-190245
-  <!-- id: reverify-invariants-20261211 | created: 2026-12-11 | last_used: 2026-12-11 | uses: 1 | tier: working | origin: 2026-12-11-190245 -->
+  <!-- id: reverify-invariants-20261211 | created: 2026-12-11 | last_used: 2026-12-11 | uses: 1 | tier: active | origin: 2026-12-11-190245 -->

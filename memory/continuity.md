@@ -112,7 +112,7 @@ GitHub Copilot, GPT/Codex agents, Zed AI, Gemini CLI, Kiro.
   **Org-home PR and release creation need the `acn-ericlaw` account** — the Enterprise Managed User
   account is refused for `createPullRequest` and lacks the `workflow` scope for releases (2026-09-10,
   2026-09-16/17): switch, create, switch back.
-  <!-- id: github-origin-mercury-go | created: 2026-09-10 | last_used: 2026-12-17 | uses: 35 | tier: active | supersedes: github-origin-git-ops | origin: 2026-09-10-152543 -->
+  <!-- id: github-origin-mercury-go | created: 2026-09-10 | last_used: 2026-12-17 | uses: 36 | tier: active | supersedes: github-origin-git-ops | origin: 2026-09-10-152543 -->
 - Git hook entrypoints dispatch ordered fragments (ADR-0007) — `.githooks/pre-commit` and
   `.githooks/post-commit` stay minimal and stable; executable `.githooks/<hook>.d/*` fragments run
   in C-locale filename order, all fragments run, and the first non-zero status is returned.
@@ -205,7 +205,7 @@ GitHub Copilot, GPT/Codex agents, Zed AI, Gemini CLI, Kiro.
   (ancestry — or tree equality with the squash commit where the repo squash-merges, as mercury-composable does).
   Used at every rollout since: v4.41.2, v4.42.0, v4.42.1. Source logs: 2026-09-18-230858 (incident + rule),
   2026-09-18-215724 (`--forge github`), 2026-10-04-164714 (squash cleanup).
-  <!-- id: family-upgrade-worktree-path | created: 2026-10-04 | last_used: 2026-12-17 | uses: 10 | tier: active | origin: 2026-10-04-165030 -->
+  <!-- id: family-upgrade-worktree-path | created: 2026-10-04 | last_used: 2026-12-17 | uses: 11 | tier: active | origin: 2026-10-04-165030 -->
 - **Once its fact has faded, the ADR is the authoritative source; the ledger is scanned before an
   architectural change (ADR-0010)** (maintainer's ruling, 2026-12-09, on a contributor's report — issue #25;
   RFC-0007 option a; shipped v4.42.5). A Key Decision that an ADR formalizes is not exempt from decay: it fades
@@ -240,10 +240,15 @@ GitHub Copilot, GPT/Codex agents, Zed AI, Gemini CLI, Kiro.
   and the rule is formalized as ADR-0011. Here: ADR-0004 moved.
   **At the family rollout (2026-12-17)** both family repositories that keep a ledger turned out to package it
   into a snapshot whose test fails on a relative link to a page the snapshot does not carry. Carrying the
-  archive there is a change to the repository's own files, which an upgrade does not make. So in mercury and
-  mercury-composable the ledger step is an open thread (`adr-ledger-archive-move` in each), and the rung now
-  has the agent search the whole repository, and its memory, for what reads the ledger before moving anything.
-  <!-- id: adr-ledger-in-force-only | created: 2026-12-17 | last_used: 2026-12-17 | uses: 2 | tier: active | origin: 2026-12-17-180254 -->
+  archive there is a change to the repository's own files, which an upgrade does not make. So the upgrade left
+  the ledger step as an open thread in each (`adr-ledger-archive-move`), and the rung now has the agent search
+  the whole repository, and its memory, for what reads the ledger before moving anything. **The step was done
+  the same day as each repository's own change, on the maintainer's word:** mercury-composable #742 and mercury
+  #462 carry `ARCHIVE.md` in the snapshot's file lists, move the superseded entries (three and one) with the
+  links repaired, and close the thread. Each snapshot test was run both ways: it passes with the archive in the
+  lists and fails on the broken link without it. The three family repositories that keep a ledger now follow
+  the rule; the two language packs keep none.
+  <!-- id: adr-ledger-in-force-only | created: 2026-12-17 | last_used: 2026-12-17 | uses: 3 | tier: active | origin: 2026-12-17-180254 -->
 
 ## Open Threads
 
